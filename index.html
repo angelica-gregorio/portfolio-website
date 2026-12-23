@@ -4,7 +4,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Angelica — Computer Engineer</title>
+    <title>Angelica Gregorio — Computer Engineer · Embedded Systems &amp; Machine Learning</title>
+    <meta name="description"
+        content="Portfolio of Angelica Gregorio, a Computer Engineering student (Minor in Data Science) at De La Salle University – Manila working in embedded systems, IoT, and machine learning." />
+    <meta name="author" content="Angelica Gregorio" />
+    <meta name="theme-color" content="#d82f2f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Angelica Gregorio — Computer Engineer" />
+    <meta property="og:description"
+        content="Embedded systems, IoT, and machine learning projects, plus leadership and awards." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d82f2f'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
     <link rel="preload" as="image" href="resources/images/angelica.webp" fetchpriority="high">
 
 
@@ -50,6 +61,7 @@
                     <li class="nav-item"><a class="nav-link nl" href="#projects">Projects</a></li>
                     <li class="nav-item"><a class="nav-link nl" href="#experience">Experience</a></li>
                     <li class="nav-item"><a class="nav-link nl" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link nl" href="#awards">Awards</a></li>
                     <li class="nav-item"><a class="nav-link nl" href="#gallery">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link nl" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link nl" href="#contact">Contact</a></li>
@@ -68,94 +80,68 @@
         <!-- ═══════════════════════════════════════════
      ① HERO
 ═══════════════════════════════════════════ -->
-        <section class="hero-section" id="home" aria-label="Introduction">
-<div class="container d-flex flex-column flex-grow-1">
-                <!-- Greeting badge -->
-                <div class="text-center mb-3 fu">
-                    <div class="hello-pill d-inline-flex position-relative">
-                        <span>Hello!</span>
-                        <svg class="hello-deco" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                            <path d="M10 30 C16 20 26 12 30 4" stroke="#d82f2f" stroke-width="2"
-                                stroke-linecap="round" />
-                            <path d="M26 2 L30 4 L28 9" stroke="#d82f2f" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                            <circle cx="8" cy="20" r="1.5" fill="#d82f2f" />
-                            <circle cx="32" cy="18" r="1.5" fill="#d82f2f" />
-                        </svg>
+        <section class="home" id="home" aria-label="Introduction">
+            <div class="home-bg" aria-hidden="true"></div>
+            <div class="container">
+                <div class="row align-items-center g-5 home-row">
+
+                    <!-- Intro -->
+                    <div class="col-lg-7 order-2 order-lg-1">
+                        <div class="home-eyebrow fu">
+                            <span class="live-dot" aria-hidden="true"></span>
+                            <span>Computer Engineering · <span class="eb-long">De La Salle University – Manila</span><span class="eb-short">DLSU Manila</span></span>
+                        </div>
+
+                        <h1 class="home-title fu" style="transition-delay:.05s">
+                            Hi, I'm <span class="hr">Angelica</span>.<br>
+                            <span class="home-role">Computer Engineer</span>
+                        </h1>
+
+                        <p class="home-lead fu" id="quoteText" style="transition-delay:.1s">Bridging the gap between hardware and humanity. Passionate about embedded
+                            systems, machine learning, and building technology that is accessible to all.</p>
+
+                        <div class="home-focus fu" style="transition-delay:.12s" aria-label="Focus areas">
+                            <span><i class="bi bi-cpu" aria-hidden="true"></i> Embedded Systems</span>
+                            <span><i class="bi bi-broadcast" aria-hidden="true"></i> IoT</span>
+                            <span><i class="bi bi-diagram-3" aria-hidden="true"></i> Machine Learning</span>
+                        </div>
+
+                        <div class="home-actions fu" style="transition-delay:.15s">
+                            <a href="#projects" class="home-btn primary">View my work <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            <button class="home-btn ghost" onclick="openCv()"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i> Download CV</button>
+                            <div class="home-social">
+                                <a href="https://www.linkedin.com/in/angelica-gregorio/" aria-label="LinkedIn profile" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+                                <a href="https://github.com/angelica-gregorio" aria-label="GitHub profile" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i></a>
+                                <a href="#contact" aria-label="Contact me"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+
+                        <dl class="home-stats fu" style="transition-delay:.2s">
+                            <div><dt id="statProjects">12</dt><dd>Projects built</dd></div>
+                            <div><dt id="statAwards">9</dt><dd>Awards &amp; honors</dd></div>
+                            <div><dt>DOST-SEI</dt><dd>Scholar · Dean's Lister</dd></div>
+                            <div><dt>2027</dt><dd>Expected graduation</dd></div>
+                        </dl>
                     </div>
-                </div>
 
-                <!-- Heading -->
-                <h1 class="hero-h fu" style="transition-delay:.06s">
-                    <span class="ht">I'm </span><span class="hr">Angelica</span><span class="ht">,</span><br>
-                    <span class="ht">Computer Engineer</span>
-                </h1>
-
-                <!-- Squiggle -->
-                <div class="text-center fu" style="transition-delay:.08s" aria-hidden="true">
-                    <svg class="hero-squiggle" viewBox="0 0 80 50" fill="none" style="margin-left:-15%">
-                        <path d="M4 38 C16 16 40 8 64 4" stroke="#d82f2f" stroke-width="2.5" stroke-linecap="round" />
-                        <path d="M10 42 C22 22 46 14 70 10" stroke="#d82f2f" stroke-width="1.5" stroke-linecap="round"
-                            opacity=".35" />
-                    </svg>
-                </div>
-
-                <!-- Three-column mid: quote | photo | degree -->
-<div class="row align-items-center justify-content-center w-100 mt-1 mt-md-4 position-relative" style="max-width: 1400px; margin: 0 auto;">                    <!-- Left: quote — hidden on xs, visible md+ -->
-                    <div class="col-md-3 d-none d-md-flex flex-column justify-content-center pb-4 fu"
-                        style="transition-delay:.1s">
-                        <div class="quote-icon">&ldquo;</div>
-                        <p class="quote-text">Bridging the gap between hardware and humanity. Passionate about embedded
-                            systems, rapid prototyping, and making science accessible to all.</p>
-                    </div>
-
-                    <!-- Centre: photo + CTA bar -->
-                    <div class="col-10 col-sm-7 col-md-5 col-lg-4 fu" style="transition-delay:.14s">
-                        <div class="hero-photo-wrap">
-                            <div class="hero-ellipse-large" aria-hidden="true"></div>
-                            <img class="hero-photo-large" src="resources/images/angelica.webp"
-                                alt="Angelica — Computer Engineer" fetchpriority="high" loading="eager">
-                            <div class="d-flex justify-content-center mt-n2">
-                                <nav class="hero-cta-bar" aria-label="Hero actions">
-                                    <a href="#projects" class="cta-pill-red">
-                                        Portfolio
-                                        <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                                            <path d="M7 21 L21 7 M21 7 H12 M21 7 V16" stroke="white" stroke-width="2.2"
-                                                stroke-linecap="round" stroke-linejoin="round" />
-                                        </svg>
-                                    </a>
-                                    <button class="cta-pill-ghost" onclick="openCv()">
-                                        <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i> Get CV
-                                    </button>
-                                </nav>
+                    <!-- Photo -->
+                    <div class="col-lg-5 order-1 order-lg-2">
+                        <div class="home-visual fu" style="transition-delay:.1s">
+                            <div class="home-card" aria-hidden="true"></div>
+                            <img class="home-photo" src="resources/images/angelica.webp" alt="Angelica Gregorio"
+                                width="904" height="904" fetchpriority="high" loading="eager">
+                            <div class="home-chip chip-a">
+                                <span class="chip-ico"><i class="bi bi-trophy-fill" aria-hidden="true"></i></span>
+                                <span><b>1st Runner-Up · SQUEEEZE 2026</b><small>AI data-center power · UP Diliman</small></span>
+                            </div>
+                            <div class="home-chip chip-b">
+                                <span class="chip-ico green"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
+                                <span><b>BS Computer Engineering</b><small>Minor in Data Science</small></span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right: degree — hidden on xs, visible md+ -->
-                    <div class="col-md-3 d-none d-md-flex flex-column justify-content-center pb-4 text-md-end fu"
-                        style="transition-delay:.1s">
-                        <div class="deg-title">BS Computer Engineering</div>
-                        <div class="deg-sub">De La Salle University – Manila</div>
-                    </div>
-
                 </div>
-
-                <!-- Mobile-only badge row -->
-                <div class="row g-2 mt-2 d-md-none fu" style="transition-delay:.18s">
-                    <div class="col-6">
-                        <div class="hero-badge-card">
-                            <strong>BS CpE</strong>De La Salle University
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="hero-badge-card">
-                            <strong>DOST-SEI Scholar</strong>First Honors Dean's Lister
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pb-4"></div>
             </div>
         </section>
 
@@ -172,12 +158,12 @@
                 <div class="row align-items-end mb-4 fu">
                     <div class="col-12 col-md-auto">
                         <div class="sec-ey sec-dark">Portfolio</div>
-                        <div class="sec-t sec-dark">My <span>Projects</span></div>
+                        <h2 class="sec-t sec-dark">My <span>Projects</span></h2>
 
                     </div>
                     <div class="col-md d-none d-lg-block ps-lg-4">
-                        <p style="font-size:.85rem;color:rgba(255,255,255,.36);line-height:1.75;margin:0">
-                            Engineering builds, research prototypes, and software work.<br>
+                        <p style="font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.75;margin:0">
+                            Embedded and FPGA builds, machine-learning research, and full-stack software.<br>
                         </p>
                     </div>
                 </div>
@@ -210,7 +196,7 @@
                 <div class="row justify-content-center mb-5 fu">
                     <div class="col-lg-8 text-center">
                         <div class="sec-ey">Affiliations</div>
-                        <div class="sec-t">My Work <span>Experience</span></div>
+                        <h2 class="sec-t">My Work <span>Experience</span></h2>
                     </div>
                 </div>
                 <div class="row justify-content-center">
@@ -229,7 +215,7 @@
                 <div class="row mb-4 fu">
                     <div class="col-12">
                         <div class="sec-ey">Academic Background</div>
-                        <div class="sec-t">My <span>Education</span></div>
+                        <h2 class="sec-t">My <span>Education</span></h2>
                     </div>
                 </div>
                 <!-- Cards injected by JS -->
@@ -238,14 +224,35 @@
         </section>
 
         <!-- ═══════════════════════════════════════════
-     ⑤ GALLERY  — dark bg, frosted filter pills
+     ⑤ AWARDS  — white, highlight cards + certifications
+═══════════════════════════════════════════ -->
+        <section class="awards-section" id="awards" aria-label="Awards and Recognition">
+            <div class="container">
+                <div class="row mb-4 fu">
+                    <div class="col-12">
+                        <div class="sec-ey">Recognition</div>
+                        <h2 class="sec-t">Awards &amp; <span>Honors</span></h2>
+                    </div>
+                </div>
+                <!-- Cards injected by JS -->
+                <div class="row g-3" id="awardsGrid"></div>
+                <div class="mt-4 fu">
+                    <div class="text-uppercase fw-semibold mb-2"
+                        style="font-size:.68rem;color:var(--muted);letter-spacing:.08em">Certifications</div>
+                    <div class="d-flex flex-wrap gap-2" id="certsEl"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+     ⑥ GALLERY  — dark bg, frosted filter pills
 ═══════════════════════════════════════════ -->
         <section class="gallery-section" id="gallery" aria-label="Gallery">
             <div class="container">
                 <div class="row mb-4 fu">
                     <div class="col-12">
                         <div class="sec-ey sec-dark">Moments</div>
-                        <div class="sec-t sec-dark">My <span>Gallery</span></div>
+                        <h2 class="sec-t sec-dark">My <span>Gallery</span></h2>
                     </div>
                 </div>
                 <!-- Filter pills injected by JS -->
@@ -287,7 +294,7 @@
         </div>
 
         <!-- ═══════════════════════════════════════════
-     ⑥ ABOUT + SKILLS  — warm white, glass pills
+     ⑦ ABOUT + SKILLS  — warm white, glass pills
 ═══════════════════════════════════════════ -->
         <section class="about-section" id="about" aria-label="About Me and Skills">
             <div class="container">
@@ -295,15 +302,17 @@
 
                     <div class="col-lg-6 fu">
                         <h2 class="about-title">About Me</h2>
-                        <div class="about-body">
-                            <p>I'm a third-year BS Computer Engineering student with a minor in Data Science at De La
-                                Salle University – Manila. I'm honored to be a DOST-SEI R.A. 7687 Scholar, a St. La
-                                Salle Financial Assistance Grant Scholar, and a consistent Dean's Lister.</p>
+                        <div class="about-body" id="aboutBody">
+                            <p>I'm a BS Computer Engineering student with a minor in Data Science at De La Salle
+                                University – Manila, graduating in 2027. I'm a DOST-SEI R.A. 7687 Scholar, a St. La
+                                Salle Financial Assistance Grant Scholar, a consistent Dean's Lister, and the WorldSkills
+                                NCR 2026 Silver Medalist in Internet of Things.</p>
 
-                            <p>My core technical passions lie in embedded systems, electronics, and rapid prototyping. I
-                                thrive on bringing ideas to life at the hardware-software intersection—whether I'm
-                                wiring up microcontrollers for practical security systems or researching offline AI
-                                speech interfaces to build accessible, real-world solutions.</p>
+                            <p>I work where hardware meets data: embedded systems, IoT, and machine learning. That has
+                                meant designing an 8-bit processor on an FPGA, training computer-vision models, and
+                                building LoRaWAN disaster-response systems. My thesis, ECHO, is an offline AI speech
+                                interface that adapts to people with dysarthric speech, because I want the technology I
+                                build to be accessible to everyone.</p>
 
                             <p>Beyond the breadboard, I am deeply committed to science advocacy and communication.
                                 Whether I'm organizing technical seminars with ACCESS DLSU, writing science journalism
@@ -324,14 +333,6 @@
                         <h2 class="about-title">Skills</h2>
                         <!-- Injected by JS -->
                         <div id="skillsEl"></div>
-                        <div class="mt-3">
-                            <div class="text-uppercase fw-semibold mb-2"
-                                style="font-size:.68rem;color:var(--muted);letter-spacing:.08em">
-                                Tools &amp; Areas
-                            </div>
-                            <!-- Injected by JS -->
-                            <div id="tagsEl"></div>
-                        </div>
                     </div>
 
 
@@ -341,7 +342,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════
-     ⑦ CONTACT  — sand bg, frosted form card
+     ⑧ CONTACT  — sand bg, frosted form card
 ═══════════════════════════════════════════ -->
         <section class="contact-section" id="contact" aria-label="Contact">
             <div class="container">
@@ -352,7 +353,7 @@
                             <p class="contact-sub mt-2">Have a project in mind or want to collaborate? Let's connect.
                             </p>
                         </div>
-                        <form action="https://formspree.io/f/xnjgggbz" method="POST" class="contact-form-card fu" style="transition-delay:.1s">
+                        <form id="contactForm" action="https://formspree.io/f/xnjgggbz" method="POST" class="contact-form-card fu" style="transition-delay:.1s">
     
     <div class="mb-3">
         <label class="form-label" for="contactName">Name</label>
@@ -372,6 +373,7 @@
     <button class="btn-send" type="submit" aria-label="Send message">
         Send Message &nbsp;<i class="bi bi-send-fill" aria-hidden="true"></i>
     </button>
+    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     
     <div class="text-center mt-4">
         <a href="https://www.linkedin.com/in/angelica-gregorio/" class="s-link" aria-label="LinkedIn profile">
@@ -393,7 +395,7 @@
     </main>
 
     <footer role="contentinfo">
-        <div class="container">© 2025 Angelica — Computer Engineer · All rights reserved.</div>
+        <div class="container">© <span id="yr">2026</span> Angelica Gregorio — Computer Engineer · All rights reserved.</div>
     </footer>
 
     <!-- ═══════════════════════════════════════════
@@ -409,14 +411,14 @@
             </div>
             <div class="cv-bd">
                 <div class="cv-file">
-                    <div class="cv-ico"><i class="bi bi-file-earmark-word-fill" aria-hidden="true"></i></div>
+                    <div class="cv-ico"><i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i></div>
                     <div>
-                        <div class="cv-fn">Gregorio_CV_.pdf</div>
-                        <div class="cv-fs">Microsoft Word · Updated 2025</div>
+                        <div class="cv-fn">GREGORIO_CV.pdf</div>
+                        <div class="cv-fs">PDF document</div>
                     </div>
                 </div>
-                <p class="cv-meta">Download the full CV to view complete academic records, research publications,
-                    affiliations, and awards.</p>
+                <p class="cv-meta">Download the full CV to see complete academic records, projects, leadership
+                    experience, awards, and certifications.</p>
                 <div class="d-flex gap-2 flex-wrap">
                     <a href="resources/images/GREGORIO_CV.pdf" download class="cv-dl"> <i class="bi bi-download"
                             aria-hidden="true"></i> Download CV
@@ -432,6 +434,7 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Site JS -->
+    <script src="js/data.js"></script>
     <script src="js/app.js"></script>
 
 </body>

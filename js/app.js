@@ -1,263 +1,117 @@
 /* ═══════════════════════════════════════════════════════════════
-   ✏️  EDIT YOUR DATA HERE — no HTML or CSS changes needed
-   ═══════════════════════════════════════════════════════════════
-
-   PROJECTS:  Add/remove objects. Each needs:
-     title, desc, tags[], icon (bootstrap-icon class), grad (CSS gradient),
-     img (path to image file, or "" for icon fallback), link, award
-
-   EDUCATION:  Each school needs:
-     school, deg, logo (path to logo PNG/SVG, or "" for icon),
-     photoBg (CSS gradient for banner bg), photoIco (bootstrap-icon),
-     accent (colour for the bottom stripe), full (true = wide card),
-     badges[] with {l: label, s: style class}
-
-   GALLERY:  Each item needs:
-     cat ("competitions"|"awards"|"volunteerism"|"orgs"),
-     img (path or ""), label, span ("tall"|"wide"|"sq"),
-     pBg (placeholder bg colour), pIco (icon), pCol (icon colour)
-
-   SKILLS:   l=label, p=percentage, b=bar colour
-
-   SKILL_TAGS: l=label, c=text colour, bg=background colour
+   PORTFOLIO RENDERING
+   Content comes from /api/content (edited at /admin.html).
+   If the API can't be reached, js/data.js (DEFAULT_CONTENT) is used.
 ════════════════════════════════════════════════════════════════ */
 
-const PROJECTS = [
-      {
-        title: "BayLayn Attendance System",
-        desc: "Development of a Web-Based Scanner System for Efficient Attendance Management in BayLayn 2026 which comprises of estimated 500 participants",
-        tags: [
-            { l: "JavaScript/HTML/CSS", c: "#ffc96b", b: "rgba(255,201,107,.18)" }
-        ],
-        icon: "bi-broadcast-pin",
-        img: "resources\\images\\projects\\baylayn2026.png",       // ← replace with your photo path
-        link: "https://baylayn2026.angelica-gregorio.workers.dev/",
-        award: ""
+/* ─── Helpers ──────────────────────────────────────────────── */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Only allow web links, site-relative paths and our own uploaded images
+const safeUrl = u => {
+    u = String(u ?? '').trim();
+    if (!u || u === '#') return '';
+    if (/^https?:\/\//i.test(u) || /^\/?[\w\-./%]+$/.test(u)) return u.replace(/\\/g, '/');
+    return '';
+};
+// For use inside CSS url('...')
+const cssUrl = u => safeUrl(u).replace(/['"()\s\\]/g, '');
+const safeIcon = i => /^bi-[a-z0-9-]+$/.test(i || '') ? i : 'bi-stars';
+const safeColor = c => /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#005b35';
 
-    },
-     {
-        title: "Project TheSys",
-        desc: "Development of a Web-Based Thesis Evaluation Portal with Dynamic Rubric Management",
-        tags: [
-            { l: "PHP", c: "#ff6b6b", b: "rgba(255,107,107,.18)" },
-            { l: "MySQL", c: "#ff9b6b", b: "rgba(255,155,107,.18)" },
-            { l: "JavaScript/HTML/CSS", c: "#ffc96b", b: "rgba(255,201,107,.18)" }
-        ],
-        icon: "bi-broadcast-pin",
-        img: "resources\\images\\projects\\dece-thesys.png",       // ← replace with your photo path
-        link: "https://www.canva.com/design/DAG5lV4I120/NgsMJhMyPiDTjJn8NvEK6A/view?utm_content=DAG5lV4I120&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h253f90b7f6",
-        award: ""
+// Tag colours for project cards (dark background), assigned in order
+const TAG_COLORS = ['#ff6b6b', '#ff9b6b', '#ffc96b', '#6bff9b', '#6bffdd', '#6b9fff', '#9b6bff', '#6bdfff'];
+const tagStyle = i => { const c = TAG_COLORS[i % TAG_COLORS.length]; return `color:${c};background:${c}2e;border-color:${c}30`; };
 
-    },
-    {
-        title: "Dancevilla Enrollment System",
-        desc: "A web-based platform designed to automate and streamline the administrative processes of Dancevilla Performing Arts School. The system will address the challenges currently faced by the school in managing enrollments, class scheduling, attendance, and payments",
-        tags: [
-            { l: "PHP", c: "#ff6b6b", b: "rgba(255,107,107,.18)" },
-            { l: "MySQL", c: "#ff9b6b", b: "rgba(255,155,107,.18)" },
-            { l: "JavaScript/HTML/CSS", c: "#ffc96b", b: "rgba(255,201,107,.18)" }
-        ],
-        icon: "bi-broadcast-pin",
-        img: "resources\\images\\projects\\dancevilla.png",       // ← replace with your photo path
-        link: "https://www.canva.com/design/DAGjHZI-j_o/4_Br05Qz7uoV0zKn-Ebnhg/view?utm_content=DAGjHZI-j_o&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hd4a41eef8d",
-        award: ""
+// Skill group colours (light background)
+const SKILL_COLORS = {
+    red:    { c: '#d82f2f', bg: '#fce8eb' },
+    purple: { c: '#6a3cb0', bg: '#efe6fb' },
+    green:  { c: '#1a8040', bg: '#e0f5e8' },
+    blue:   { c: '#2060c0', bg: '#e0ecff' },
+    yellow: { c: '#8a6200', bg: '#fff3cc' },
+    teal:   { c: '#0a7060', bg: '#d0f5ee' }
+};
 
-    },
-    {
-        title: "Plantita-Fi: IoT-Based Smart Environmental Monitoring and Control System for Hydroponics Using NodeMCU ESP8266 and Blynk",
-        desc: "IoT-based system for monitoring and controlling environmental conditions in hydroponic farming using NodeMCU ESP8266 and Blynk.",
-        tags: [
-            { l: "Arduino", c: "#6bff9b", b: "rgba(107,255,155,.18)" },
-            { l: "Sensors", c: "#6bffdd", b: "rgba(107,255,221,.18)" },
-            { l: "IoT", c: "#ffc96b", b: "rgba(255,201,107,.18)" }
-        ],
-        icon: "bi-broadcast-pin",
-        img: "resources\\images\\projects\\Plantita-fi.png",       // ← replace with your photo path
-        link: "#",
-        award: ""
-
-    },
-    {
-        title: "Project ACCESS",
-        desc: "Resilient, Integrated Communication Hub for Critical Connectivity and Disaster Response.",
-        tags: [
-            { l: "Arduino", c: "#ff6b6b", b: "rgba(255,107,107,.18)" },
-            { l: "LoRaWAN", c: "#ff9b6b", b: "rgba(255,155,107,.18)" },
-            { l: "Disaster Tech", c: "#ffc96b", b: "rgba(255,201,107,.18)" }
-        ],
-        icon: "bi-broadcast-pin",
-        img: "resources/images/projects/ACCESS.png",       // ← replace with your photo path
-        link: "#",
-        award: "🏆 Champion — ICpEP-NCR Robothon, Dec 2024"
-    },
-    {
-        title: "ALERTO",
-        desc: "Advanced LoRaWAN Early Warning, Response & Tracking for Optimized Disaster Preparedness.",
-        tags: [
-            { l: "LoRaWAN", c: "#6b9fff", b: "rgba(107,159,255,.18)" },
-            { l: "Embedded C", c: "#9b6bff", b: "rgba(155,107,255,.18)" },
-            { l: "IoT", c: "#6bdfff", b: "rgba(107,223,255,.18)" }
-        ],
-        icon: "bi-exclamation-triangle-fill",
-        img: "resources\\images\\projects\\ALERTO.png",       // ← replace with your photo path
-        link: "https://www.canva.com/design/DAHEHLT-lNw/x9H1c8XnNEG7W7av1Z72Mg/view?utm_content=DAHEHLT-lNw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h5fc1611d79",
-        award: "🥈 1st Runner-Up — UP Diliman SQUEEEZE, Feb 2025"
-    },
-    
-];
-
-const EXPERIENCE = [
-    { co: "ACCESS DLSU", dt: "2025 – Present", ro: "President", de: "Lead the premier CpE student org at DLSU, overseeing academic programs, technical events, and welfare initiatives.", dot: "" },
-    { co: "Animo Labs Fab Labs · DLSU", dt: "2026 – Present", ro: "Resident Maker", de: "Support hardware prototyping and maker culture, mentoring students and contributing to fab lab research.", dot: "cb" },
-    { co: "Lasallian Scholars Society", dt: "2025 – Present", ro: "Asst. VP for Academics", de: "Coordinate academic support programs and scholarship welfare for Lasallian scholars across all colleges.", dot: "cy" },
-    { co: "DLSU Engineering College Gov't", dt: "Feb – Aug 2025", ro: "Executive, Activities & Advocacies", de: "Organized engineering-wide events, advocacy campaigns, and student-led activities.", dot: "cp" },
-    { co: "ScienceKonek", dt: "2023 – Present", ro: "Creatives Officer / Tech Division", de: "Create science communication content; co-organized Arduino Days 2025 and GigaBytes Quiz Bee.", dot: "cg" },
-    { co: "Skywatchers Society of Las Piñas", dt: "2021 – Present", ro: "Representative & Project Head", de: "Project Head for World Space Week 2024; Central Committee Head for Space Quiz 2025.", dot: "ct" }
-];
-
-/* ─── EDUCATION ────────────────────────────────────────────────
-   logo:     path to school logo image (PNG/SVG recommended)
-             e.g. "images/logos/dlsu.png"
-             Leave "" to show icon placeholder instead.
-   photoBg:  CSS gradient for the banner background
-   photoIco: Bootstrap-icon class shown when logo is missing
-   accent:   hex colour for the 3px bottom stripe
-   full:     true = spans full width (first/featured card)
-────────────────────────────────────────────────────────────── */
-const EDUCATION = [
-    {
-        school: "De La Salle University – Manila",
-        deg: "BS Computer Engineering, Minor in Data Science",
-        logo: "resources\\images\\school-logo\\dlsu-logo.svg",          // ← replace with real path
-        photoBg: `linear-gradient(rgba(0, 77, 44, 0.8), rgba(0, 160, 96, 0.8)), url('resources/images/dlsu-background.webp')`,
-        photoIco: "bi-building-fill",
-        accent: "#005b35",
-        full: true,
-        badges: [
-            { l: "2023 – Present", s: "hl" },
-            { l: "Running CGPA 3.563", s: "hl" },
-            { l: "Current GPA Standing: Cum Laude", s: "hl" },
-            { l: "First Honors Dean's Lister", s: "" },
-            { l: "DOST-SEI Scholar", s: "" },
-            { l: "St. La Salle Financial Assistance Grant Full Scholar", s: "" }
-        ]
-    },
-    {
-        school: "LPNHS – Senior High School",
-        deg: "Senior High School — STEM Strand",
-        logo: "resources\\images\\school-logo\\lpnhs-shs-logo.jfif",
-        photoBg: "linear-gradient(rgba(0, 77, 44, 0.8), rgba(0, 160, 96, 0.8)), url('resources/images/lpnhs-shs-background.webp')",
-        photoIco: "bi-mortarboard-fill",
-        accent: "#2060b0",
-        full: false,
-        badges: [
-            { l: "2021 – 2023", s: "hlb" },
-            { l: "Rank 1 · Batch 2023", s: "hly" },
-            { l: "With Highest Honors", s: "" }
-        ]
-    },
-    {
-        school: "LPNHS – Junior High School",
-        deg: "Junior High School — STEM Program",
-        logo: "resources\\images\\school-logo\\lpnhs-jhs-logo.jpg",
-        photoBg: "linear-gradient(rgba(0, 91, 53, 0.8), rgba(0, 160, 96, 0.8)), url('resources/images/lpnhs-jhs-background.webp')",
-        photoIco: "bi-journal-bookmark-fill",
-        accent: "#20a060",
-        full: false,
-        badges: [
-            { l: "2017 – 2021", s: "hlg" },
-            { l: "Rank 1 · Batch 2021", s: "hly" },
-            { l: "With High Honors", s: "" }
-        ]
-    },
-    {
-        school: "Daniel Fajardo Elementary School",
-        deg: "Elementary",
-        logo: "resources/images/school-logo/dfes-logo.jpg",
-        photoBg: "linear-gradient(rgba(0, 91, 53, 0.8), rgba(0, 160, 96, 0.8)), url('resources/images/dfes-background.webp')",
-        photoIco: "bi-star-fill",
-        accent: "#c09010",
-        full: false,
-        badges: [
-            { l: "2011 – 2017", s: "hly" },
-            { l: "Salutatorian · Batch 2017", s: "" },
-            { l: "With High Honors", s: "" }
-        ]
-    }
-];
-
-const GALLERY = [
-    { cat: "competitions", img: "resources/images/gallery/ROBOTHON2024.webp", label: "Robothon Champion — ICpEP-NCR, Dec 2024", span: "sq", pBg: "#1a0a0a", pIco: "bi-trophy-fill", pCol: "#d82f2f" },
-    { cat: "competitions", img: "resources/images/gallery/SQZ2024.webp", label: "1st Runner-Up — SQUEEEZE, UP Diliman, Feb 2025", span: "sq", pBg: "#0a0a1a", pIco: "bi-award-fill", pCol: "#4060e0" },
-    { cat: "competitions", img: "resources/images/gallery/ROBOTHON2025.webp", label: "Robothon 1st Runner-Up — ICpEP-NCR, Feb 2025", span: "sq", pBg: "#1a1400", pIco: "bi-award-fill", pCol: "#c0a030" },
-];
-
-const SKILLS = [
-    { l: "Arduino & Embedded Systems", p: 90, b: "var(--red)" },
-    { l: "HTML / CSS · Front-end Web", p: 82, b: "#4060e0" },
-    { l: "MATLAB", p: 75, b: "#8040c0" },
-    { l: "UI/UX Design", p: 78, b: "#20a080" },
-    { l: "Technical Research Writing", p: 85, b: "#c09010" },
-    { l: "Science Communication", p: 80, b: "#0090c0" }
-];
-
-const STAGS = [
-    { l: "Arduino", c: "#d82f2f", bg: "#fce8eb" },
-    { l: "Electronics", c: "#d82f2f", bg: "#fce8eb" },
-    { l: "HTML / CSS", c: "#2060c0", bg: "#e0ecff" },
-    { l: "MATLAB", c: "#2060c0", bg: "#e0ecff" },
-    { l: "UI/UX Design", c: "#1a8040", bg: "#e0f5e8" },
-    { l: "Technical Writing", c: "#1a8040", bg: "#e0f5e8" },
-    { l: "Sci Journalism", c: "#8a6200", bg: "#fff3cc" },
-    { l: "Research", c: "#8a6200", bg: "#fff3cc" },
-    { l: "Public Speaking", c: "#0a7060", bg: "#d0f5ee" },
-    { l: "Astronomy", c: "#0a7060", bg: "#d0f5ee" }
-];
-
-/* ═══════════════════════════════════════════════════════════════
-   OPTIMIZED LOGIC — Replaces everything below your STAGS array
-═══════════════════════════════════════════════════════════════ */
-
-// PROJECTS CAROUSEL 
 const ACCS = [
-    { line: "linear-gradient(90deg,#d82f2f,#ff8c42)", glow: "rgba(216,47,47,.35)" },
-    { line: "linear-gradient(90deg,#4060e0,#9b6bff)", glow: "rgba(64,96,224,.35)" },
-    { line: "linear-gradient(90deg,#20a060,#6bffdd)", glow: "rgba(32,160,96,.35)" },
-    { line: "linear-gradient(90deg,#c09010,#ffc96b)", glow: "rgba(192,144,16,.35)" },
-    { line: "linear-gradient(90deg,#9b3fcc,#ff6bdd)", glow: "rgba(155,63,204,.35)" },
-    { line: "linear-gradient(90deg,#0090c0,#6bdfff)", glow: "rgba(0,144,192,.35)" }
+    { line: 'linear-gradient(90deg,#d82f2f,#ff8c42)', glow: 'rgba(216,47,47,.35)' },
+    { line: 'linear-gradient(90deg,#4060e0,#9b6bff)', glow: 'rgba(64,96,224,.35)' },
+    { line: 'linear-gradient(90deg,#20a060,#6bffdd)', glow: 'rgba(32,160,96,.35)' },
+    { line: 'linear-gradient(90deg,#c09010,#ffc96b)', glow: 'rgba(192,144,16,.35)' },
+    { line: 'linear-gradient(90deg,#9b3fcc,#ff6bdd)', glow: 'rgba(155,63,204,.35)' },
+    { line: 'linear-gradient(90deg,#0090c0,#6bdfff)', glow: 'rgba(0,144,192,.35)' }
 ];
+const DOTS = ['', 'cb', 'cy', 'cp', 'cg', 'ct'];
+const CAT_LABELS = { all: 'All', competitions: 'Competitions', awards: 'Awards', volunteerism: 'Volunteerism', orgs: 'Organizations' };
+const SPAN_COL = { tall: 'col-6 col-md-4', wide: 'col-12 col-md-8', sq: 'col-6 col-md-4' };
+const SPAN_ASP = { tall: '3/4', wide: '16/9', sq: '1/1' };
 
+let DATA = window.DEFAULT_CONTENT;
+
+/* ─── Load content ─────────────────────────────────────────── */
+async function loadContent() {
+    if (location.protocol === 'file:') return window.DEFAULT_CONTENT;
+    try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4000);
+        const res = await fetch('/api/content', { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(res.status);
+        const live = await res.json();
+        // Fill in anything missing from the defaults so a half-empty database never breaks the page
+        return { ...window.DEFAULT_CONTENT, ...live, profile: { ...window.DEFAULT_CONTENT.profile, ...(live.profile || {}) } };
+    } catch {
+        return window.DEFAULT_CONTENT;
+    }
+}
+
+/* ─── Profile (hero quote + about) ─────────────────────────── */
+function renderProfile() {
+    const p = DATA.profile || {};
+    const q = document.getElementById('quoteText');
+    if (q && p.quote) q.textContent = p.quote;
+    // Home stats follow the content, so adding a project or award updates them
+    const setStat = (id, n) => { const el = document.getElementById(id); if (el && n) el.textContent = n; };
+    setStat('statProjects', (DATA.projects || []).length);
+    setStat('statAwards', (DATA.awards || []).length);
+    const about = document.getElementById('aboutBody');
+    if (about && p.about) {
+        about.innerHTML = String(p.about).split(/\n\s*\n/).map(par => `<p>${esc(par.trim())}</p>`).join('');
+    }
+}
+
+/* ─── Projects carousel ────────────────────────────────────── */
 const PPS = () => window.innerWidth < 576 ? 1 : window.innerWidth < 992 ? 2 : 3;
 
 function cardHTML(p, i) {
     const a = ACCS[i % ACCS.length];
-    const tags = p.tags.map(t =>
-        `<span class="proj-tag" style="color:${t.c};background:${t.b};border-color:${t.c}30">${t.l}</span>`
-    ).join('');
-
-    const thumb = p.img
+    const grad = `linear-gradient(135deg, ${a.glow.replace('.35', '.55')}, rgba(13,13,20,.85))`;
+    const tags = (p.tags || []).map((t, ti) => `<span class="proj-tag" style="${tagStyle(i + ti)}">${esc(t)}</span>`).join('');
+    const img = safeUrl(p.img);
+    const thumb = img
         ? `<div class="proj-thumb">
-             <img src="${p.img}" alt="${p.title} project screenshot" class="proj-thumb-img" loading="lazy">
-             <div class="proj-thumb-overlay" style="background:${p.grad}"></div>
+             <img src="${esc(img)}" alt="${esc(p.title)} project screenshot" class="proj-thumb-img" loading="lazy">
+             <div class="proj-thumb-overlay" style="background:${grad}"></div>
            </div>`
-        : `<div class="proj-thumb" style="background:${p.grad}">
-             <i class="bi ${p.icon}" aria-hidden="true" style="color:rgba(255,255,255,.85);filter:drop-shadow(0 2px 8px ${a.glow})"></i>
+        : `<div class="proj-thumb" style="background:${grad}">
+             <i class="bi ${safeIcon(p.icon)}" aria-hidden="true" style="color:rgba(255,255,255,.85);filter:drop-shadow(0 2px 8px ${a.glow})"></i>
            </div>`;
-
+    const link = safeUrl(p.link);
+    const arrow = link
+        ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="proj-arrow" style="background:${a.glow.replace('.35', '.9')}" aria-label="View ${esc(p.title)} (opens in a new tab)">
+             <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+           </a>`
+        : '';
     return `
     <div class="proj-card">
       <div class="proj-card-accent" style="background:${a.line}"></div>
       ${thumb}
       <div class="proj-card-body">
-        <div class="proj-title">${p.title}</div>
-        <div class="proj-desc2">${p.desc}</div>
+        <h3 class="proj-title">${esc(p.title)}</h3>
+        <div class="proj-desc2">${esc(p.desc)}</div>
         <div class="proj-tags">${tags}</div>
         <div class="proj-foot">
-          <span class="proj-award">${p.award}</span>
-          <a href="${p.link}" class="proj-arrow" style="background:${a.glow.replace('.35', '.9')}" aria-label="View ${p.title} project">
-            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-          </a>
+          <span class="proj-award">${esc(p.award)}</span>
+          ${arrow}
         </div>
       </div>
     </div>`;
@@ -267,97 +121,112 @@ function buildCarousel() {
     const inner = document.getElementById('projInner');
     const dots = document.getElementById('projDots');
     if (!inner || !dots) return;
-
-    // Use DocumentFragments to prevent DOM reflows
-    const innerFrag = document.createDocumentFragment();
-    const dotsFrag = document.createDocumentFragment();
-
+    const projects = DATA.projects || [];
     const n = PPS();
-    const pages = Math.ceil(PROJECTS.length / n);
-
+    const pages = Math.ceil(projects.length / n);
+    let itemsHTML = '';
     for (let s = 0; s < pages; s++) {
-        const item = document.createElement('div');
-        item.className = 'carousel-item' + (s === 0 ? ' active' : '');
-        const row = document.createElement('div');
-        row.className = 'proj-slide';
-
-        const chunk = PROJECTS.slice(s * n, (s + 1) * n);
-        chunk.forEach((p, li) => {
-            const wrap = document.createElement('div');
-            wrap.style.cssText = 'flex:1;min-width:0';
-            wrap.innerHTML = cardHTML(p, s * n + li);
-            row.appendChild(wrap);
-        });
-
-        for (let pad = chunk.length; pad < n; pad++) {
-            const empty = document.createElement('div');
-            empty.style.cssText = 'flex:1;min-width:0';
-            row.appendChild(empty);
-        }
-
-        item.appendChild(row);
-        innerFrag.appendChild(item);
-
+        const chunk = projects.slice(s * n, (s + 1) * n);
+        let cells = chunk.map((p, li) => `<div style="flex:1;min-width:0">${cardHTML(p, s * n + li)}</div>`).join('');
+        for (let pad = chunk.length; pad < n; pad++) cells += '<div style="flex:1;min-width:0"></div>';
+        itemsHTML += `<div class="carousel-item${s === 0 ? ' active' : ''}"><div class="proj-slide">${cells}</div></div>`;
+    }
+    inner.innerHTML = itemsHTML;
+    dots.innerHTML = '';
+    for (let s = 0; s < pages; s++) {
         const dot = document.createElement('button');
         dot.className = 'proj-dot' + (s === 0 ? ' active' : '');
         dot.setAttribute('aria-label', `Slide ${s + 1}`);
         dot.onclick = () => bootstrap.Carousel.getOrCreateInstance(document.getElementById('projCarousel')).to(s);
-        dotsFrag.appendChild(dot);
+        dots.appendChild(dot);
     }
-    
-    // Clear and append once
-    inner.innerHTML = '';
-    dots.innerHTML = '';
-    inner.appendChild(innerFrag);
-    dots.appendChild(dotsFrag);
+    const nav = document.querySelector('.proj-nav');
+    if (nav) nav.style.visibility = pages > 1 ? '' : 'hidden';
 }
 
-buildCarousel();
-
-let _rt;
-window.addEventListener('resize', () => { clearTimeout(_rt); _rt = setTimeout(buildCarousel, 160); });
-
+let _rt, _lastPPS = PPS();
+window.addEventListener('resize', () => {
+    clearTimeout(_rt);
+    _rt = setTimeout(() => {
+        if (PPS() !== _lastPPS) { _lastPPS = PPS(); buildCarousel(); }
+    }, 160);
+});
 document.getElementById('projCarousel')?.addEventListener('slid.bs.carousel', e => {
     document.querySelectorAll('.proj-dot').forEach((d, i) => d.classList.toggle('active', i === e.to));
 });
 document.getElementById('projPrev')?.addEventListener('click', () => bootstrap.Carousel.getOrCreateInstance(document.getElementById('projCarousel')).prev());
 document.getElementById('projNext')?.addEventListener('click', () => bootstrap.Carousel.getOrCreateInstance(document.getElementById('projCarousel')).next());
 
-/* EXPERIENCE TIMELINE */
-const tlG = document.getElementById('tlGrid');
-if (tlG) {
-    const tlFrag = document.createDocumentFragment();
-    EXPERIENCE.forEach((e, i) => {
+/* ─── Experience timeline ──────────────────────────────────── */
+function renderExperience() {
+    const el = document.getElementById('tlGrid');
+    if (!el) return;
+    el.innerHTML = (DATA.experience || []).map((e, i) => {
         const isL = i % 2 === 0;
-        const co = `<div class="tl-co">${e.co}</div><div class="tl-dt">${e.dt}</div>`;
-        const ro = `<div class="tl-ro">${e.ro}</div><div class="tl-de">${e.de}</div>`;
-        const row = document.createElement('div');
-        row.className = 'tl-row fu';
-        row.style.transitionDelay = `${i * .07}s`;
-        row.innerHTML = `<div class="tl-l">${isL ? co : ro}</div><div class="tl-c"><div class="tl-dot ${e.dot}" role="presentation"></div></div><div class="tl-r">${isL ? ro : co}</div>`;
-        tlFrag.appendChild(row);
-    });
-    tlG.appendChild(tlFrag);
+        const co = `<h3 class="tl-co">${esc(e.co)}</h3><div class="tl-dt">${esc(e.dt)}</div>`;
+        const ro = `<div class="tl-ro">${esc(e.ro)}</div><div class="tl-de">${esc(e.de)}</div>`;
+        return `<div class="tl-row fu" style="transition-delay:${i * .07}s"><div class="tl-l">${isL ? co : ro}</div><div class="tl-c"><div class="tl-dot ${DOTS[i % DOTS.length]}" role="presentation"></div></div><div class="tl-r">${isL ? ro : co}</div></div>`;
+    }).join('');
 }
 
-/* EDUCATION CARDS */
-const eduG = document.getElementById('eduGrid');
-if (eduG) {
-    const eduFrag = document.createDocumentFragment();
-    EDUCATION.forEach((e, i) => {
-        const col = document.createElement('div');
-        col.className = (e.full ? 'col-12' : 'col-sm-6 col-lg-4') + ' fu';
-        col.style.transitionDelay = `${i * .08}s`;
-        const logoEl = e.logo
-            ? `<img src="${e.logo}" alt="${e.school} logo" class="edu-banner-logo" loading="lazy">`
-            : `<div class="edu-banner-logo-placeholder" style="background:${e.photoBg}"><i class="bi ${e.photoIco}" aria-hidden="true" style="color:rgba(255,255,255,.8);font-size:1.6rem"></i></div>`;
-        const badges = e.badges.map(b => `<span class="edu-badge ${b.s}">${b.l}</span>`).join('');
-        col.innerHTML = `<div class="edu-card"><div class="edu-banner" style="background:${e.photoBg}">${logoEl}<div class="edu-banner-name" style="position:relative;z-index:1">${e.school}</div></div><div class="edu-accent" style="background:${e.accent}"></div><div class="edu-body"><div class="edu-deg">${e.deg}</div><div class="mt-2">${badges}</div></div></div>`;
-        eduFrag.appendChild(col);
-    });
-    eduG.appendChild(eduFrag);
+/* ─── Education ────────────────────────────────────────────── */
+function renderEducation() {
+    const el = document.getElementById('eduGrid');
+    if (!el) return;
+    el.innerHTML = (DATA.education || []).map((e, i) => {
+        const bgUrl = cssUrl(e.bg);
+        const bg = `linear-gradient(rgba(0, 77, 44, 0.8), rgba(0, 160, 96, 0.8))${bgUrl ? `, url('${bgUrl}')` : ''}`;
+        const logo = safeUrl(e.logo);
+        const logoEl = logo
+            ? `<img src="${esc(logo)}" alt="${esc(e.school)} logo" class="edu-banner-logo" loading="lazy">`
+            : `<div class="edu-banner-logo-placeholder" style="background:${bg}"><i class="bi bi-mortarboard-fill" aria-hidden="true" style="color:rgba(255,255,255,.8);font-size:1.6rem"></i></div>`;
+        const badges = [
+            ...(e.highlights || []).map(b => `<span class="edu-badge hl">${esc(b)}</span>`),
+            ...(e.badges || []).map(b => `<span class="edu-badge">${esc(b)}</span>`)
+        ].join('');
+        return `<div class="${e.full ? 'col-12' : 'col-sm-6 col-lg-4'} fu" style="transition-delay:${i * .08}s"><div class="edu-card"><div class="edu-banner" style="background:${bg}">${logoEl}<h3 class="edu-banner-name" style="position:relative;z-index:1">${esc(e.school)}</h3></div><div class="edu-accent" style="background:${safeColor(e.accent)}"></div><div class="edu-body"><div class="edu-deg">${esc(e.deg)}</div><div class="mt-2">${badges}</div></div></div></div>`;
+    }).join('');
 }
-/* INTERSECTION OBSERVERS */
+
+/* ─── Awards + certifications ──────────────────────────────── */
+function renderAwards() {
+    const el = document.getElementById('awardsGrid');
+    if (el) {
+        el.innerHTML = (DATA.awards || []).map((a, i) => `
+          <div class="col-md-6 col-lg-4 fu" style="transition-delay:${(i % 3) * .06}s">
+            <div class="aw-card${a.top ? ' top' : ''}">
+              <div class="aw-ico"><i class="bi ${safeIcon(a.ico)}" aria-hidden="true"></i></div>
+              <div>
+                <div class="aw-dt">${esc(a.dt)}</div>
+                <h3 class="aw-t">${esc(a.t)}</h3>
+                <div class="aw-o">${esc(a.o)}</div>
+              </div>
+            </div>
+          </div>`).join('');
+    }
+    const certEl = document.getElementById('certsEl');
+    if (certEl) {
+        const certs = DATA.certs || [];
+        certEl.innerHTML = certs.map(c => `<span class="q-pill"><i class="bi bi-patch-check text-danger" aria-hidden="true"></i> ${esc(c)}</span>`).join('');
+        certEl.parentElement.hidden = certs.length === 0;
+    }
+}
+
+/* ─── Skills ───────────────────────────────────────────────── */
+function renderSkills() {
+    const el = document.getElementById('skillsEl');
+    if (!el) return;
+    el.innerHTML = (DATA.skills || []).map(s => {
+        const col = SKILL_COLORS[s.color] || SKILL_COLORS.red;
+        return `
+          <div class="sk-group">
+            <h3 class="sk-group-t">${esc(s.g)}</h3>
+            <div>${(s.items || []).map(it => `<span class="sk-tag" style="color:${col.c};background:${col.bg}">${esc(it)}</span>`).join('')}</div>
+          </div>`;
+    }).join('');
+}
+
+/* ─── Fade-up on scroll ────────────────────────────────────── */
 document.body.classList.add('js-ready');
 const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -366,96 +235,110 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
 
 function observeAll() {
-    // Optimization: Removed synchronous layout check (getBoundingClientRect)
     document.querySelectorAll('.fu:not([data-o])').forEach(el => {
         el.dataset.o = '1';
         io.observe(el);
     });
 }
-observeAll();
-/* GALLERY + LIGHTBOX */
-const CAT_LABELS = { all: "All", competitions: "Competitions", awards: "Awards", volunteerism: "Volunteerism", orgs: "Organizations" };
+
+/* ─── Gallery + lightbox ───────────────────────────────────── */
 let activeF = 'all', filtItems = [], lbIdx = 0;
 
-const filtersEl = document.getElementById('galFilters');
-if (filtersEl) {
-    const filterFrag = document.createDocumentFragment();
-    Object.entries(CAT_LABELS).forEach(([c, l]) => {
+function renderGalFilters() {
+    const el = document.getElementById('galFilters');
+    if (!el) return;
+    const gallery = DATA.gallery || [];
+    el.innerHTML = '';
+    // Only show filters that have photos; hide the bar if there's just one category
+    const usedCats = Object.keys(CAT_LABELS).filter(c => c === 'all' || gallery.some(g => g.cat === c));
+    el.hidden = usedCats.length <= 2;
+    if (el.hidden) return;
+    usedCats.forEach(c => {
         const li = document.createElement('li');
         li.className = 'nav-item';
         const btn = document.createElement('button');
-        btn.className = 'nav-link' + (c === 'all' ? ' active' : '');
-        btn.textContent = l;
+        btn.className = 'nav-link' + (c === activeF ? ' active' : '');
+        btn.textContent = CAT_LABELS[c];
         btn.dataset.c = c;
+        btn.setAttribute('aria-pressed', c === activeF ? 'true' : 'false');
         btn.onclick = () => {
             activeF = c;
-            document.querySelectorAll('#galFilters .nav-link').forEach(b => b.classList.toggle('active', b.dataset.c === c));
+            el.querySelectorAll('.nav-link').forEach(b => {
+                const on = b.dataset.c === c;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
             renderGal();
         };
         li.appendChild(btn);
-        filterFrag.appendChild(li);
+        el.appendChild(li);
     });
-    filtersEl.appendChild(filterFrag);
 }
-
-const SPAN_COL = { tall: 'col-6 col-md-4', wide: 'col-12 col-md-8', sq: 'col-6 col-md-4' };
-const SPAN_ASP = { tall: '3/4', wide: '16/9', sq: '1/1' };
 
 function renderGal() {
     const g = document.getElementById('galGrid');
     if (!g) return;
-    const galFrag = document.createDocumentFragment();
-    filtItems = activeF === 'all' ? GALLERY : GALLERY.filter(x => x.cat === activeF);
-
+    const gallery = DATA.gallery || [];
+    filtItems = activeF === 'all' ? gallery : gallery.filter(x => x.cat === activeF);
+    document.getElementById('gallery').hidden = gallery.length === 0;
+    g.innerHTML = '';
     filtItems.forEach((item, idx) => {
         const col = document.createElement('div');
-        col.className = (SPAN_COL[item.span] || 'col-6 col-md-4') + ' fu';
+        col.className = (SPAN_COL[item.span] || SPAN_COL.sq) + ' fu';
         col.style.transitionDelay = `${(idx % 6) * .05}s`;
         const inner = document.createElement('div');
         inner.className = 'gal-item';
-        inner.style.cssText = `aspect-ratio:${SPAN_ASP[item.span] || '1/1'}`;
+        inner.style.aspectRatio = SPAN_ASP[item.span] || SPAN_ASP.sq;
         inner.setAttribute('role', 'button');
         inner.setAttribute('tabindex', '0');
         inner.setAttribute('aria-label', `View photo: ${item.label}`);
-
-        if (item.img) {
-            inner.innerHTML = `<img src="${item.img}" alt="${item.label}" loading="lazy"><div class="gal-overlay" aria-hidden="true"><div class="gal-cat-label">${CAT_LABELS[item.cat]}</div><div class="gal-label">${item.label}</div></div>`;
-        } else {
-            inner.innerHTML = `<div class="gal-placeholder" style="background:${item.pBg};width:100%;height:100%"><i class="bi ${item.pIco}" aria-hidden="true" style="color:${item.pCol}"></i><span>${item.label}</span></div><div class="gal-overlay" aria-hidden="true"><div class="gal-cat-label">${CAT_LABELS[item.cat]}</div><div class="gal-label">${item.label}</div></div>`;
-        }
+        const img = safeUrl(item.img);
+        const overlay = `<div class="gal-overlay" aria-hidden="true"><div class="gal-cat-label">${esc(CAT_LABELS[item.cat] || '')}</div><div class="gal-label">${esc(item.label)}</div></div>`;
+        inner.innerHTML = img
+            ? `<img src="${esc(img)}" alt="${esc(item.label)}" loading="lazy">${overlay}`
+            : `<div class="gal-placeholder" style="background:#1a0a0a;width:100%;height:100%"><i class="bi bi-image" aria-hidden="true" style="color:#d82f2f"></i><span>${esc(item.label)}</span></div>${overlay}`;
         inner.onclick = () => openLb(idx);
         inner.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(idx); } });
         col.appendChild(inner);
-        galFrag.appendChild(col);
+        g.appendChild(col);
     });
-    g.innerHTML = '';
-    g.appendChild(galFrag);
     observeAll();
 }
-renderGal();
 
-/* Lightbox Functions */
-function openLb(idx) { lbIdx = idx; renderLb(); document.getElementById('lb').classList.add('open'); document.body.style.overflow = 'hidden'; }
+let lbReturnFocus = null;
+function openLb(idx) {
+    lbIdx = idx; renderLb();
+    lbReturnFocus = document.activeElement;
+    document.getElementById('lb').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.querySelector('#lb .lb-close')?.focus();
+}
 function renderLb() {
     const item = filtItems[lbIdx];
     const img = document.getElementById('lbImg');
-    const prev = document.getElementById('lbPh');
-    if (prev) prev.remove();
-    if (item.img) {
-        img.src = item.img; img.alt = item.label; img.style.display = 'block';
+    document.getElementById('lbPh')?.remove();
+    const src = safeUrl(item.img);
+    if (src) {
+        img.src = src; img.alt = item.label; img.style.display = 'block';
     } else {
-        img.src = ''; img.style.display = 'none';
+        img.removeAttribute('src'); img.style.display = 'none';
         const ph = document.createElement('div');
         ph.id = 'lbPh';
-        ph.style.cssText = `width:100%;aspect-ratio:16/9;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:${item.pBg}`;
-        ph.innerHTML = `<i class="bi ${item.pIco}" aria-hidden="true" style="font-size:3.5rem;color:${item.pCol}"></i><span style="font-family:'DM Sans',sans-serif;font-size:.85rem;color:rgba(255,255,255,.5);text-align:center;padding:0 20px">${item.label}</span>`;
+        ph.style.cssText = 'width:100%;aspect-ratio:16/9;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#1a0a0a';
+        ph.innerHTML = `<i class="bi bi-image" aria-hidden="true" style="font-size:3.5rem;color:#d82f2f"></i>`;
         img.insertAdjacentElement('afterend', ph);
     }
     document.getElementById('lbCat').textContent = CAT_LABELS[item.cat] || '';
     document.getElementById('lbTitle').textContent = item.label;
 }
-function lbGo(dir) { const p = document.getElementById('lbPh'); if (p) p.remove(); lbIdx = (lbIdx + dir + filtItems.length) % filtItems.length; renderLb(); }
-function closeLb() { document.getElementById('lb').classList.remove('open'); document.body.style.overflow = ''; const p = document.getElementById('lbPh'); if (p) p.remove(); }
+function lbGo(dir) { lbIdx = (lbIdx + dir + filtItems.length) % filtItems.length; renderLb(); }
+function lbBg(e) { if (e.target.id === 'lb') closeLb(); }
+function closeLb() {
+    document.getElementById('lb').classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('lbPh')?.remove();
+    lbReturnFocus?.focus();
+}
 document.addEventListener('keydown', e => {
     if (!document.getElementById('lb').classList.contains('open')) return;
     if (e.key === 'Escape') closeLb();
@@ -463,50 +346,72 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') lbGo(1);
 });
 
-/* SKILLS */
-const skEl = document.getElementById('skillsEl');
-if (skEl) {
-    let skHTML = '';
-    SKILLS.forEach(s => {
-        skHTML += `<div class="mb-3"><div class="skill-lbl"><span>${s.l}</span><span>${s.p}%</span></div><div class="progress" role="progressbar" aria-label="${s.l}" aria-valuenow="${s.p}" aria-valuemin="0" aria-valuemax="100"><div class="skill-bar" data-w="${s.p}" style="width:0%;height:8px;display:block;background:${s.b};border-radius:100px;"></div></div></div>`;
-    });
-    skEl.innerHTML = skHTML;
+/* ─── CV modal ─────────────────────────────────────────────── */
+let cvReturnFocus = null;
+function openCv() {
+    cvReturnFocus = document.activeElement;
+    document.getElementById('cvOv').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.querySelector('#cvOv .cv-x')?.focus();
 }
-
-const tgEl = document.getElementById('tagsEl');
-if (tgEl) {
-    const tgFrag = document.createDocumentFragment();
-    STAGS.forEach(t => {
-        const s = document.createElement('span');
-        s.className = 'sk-tag';
-        s.style.cssText = `color:${t.c};background:${t.bg}`;
-        s.textContent = t.l;
-        tgFrag.appendChild(s);
-    });
-    tgEl.appendChild(tgFrag);
+function closeCv() {
+    document.getElementById('cvOv').classList.remove('open');
+    document.body.style.overflow = '';
+    cvReturnFocus?.focus();
 }
-
-
-
-setTimeout(() => {
-    const bObs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                requestAnimationFrame(() => { e.target.style.width = e.target.dataset.w + '%'; });
-                bObs.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.skill-bar').forEach(b => bObs.observe(b));
-}, 150);
-
-/* CV MODAL & SMOOTH SCROLL */
-function openCv() { document.getElementById('cvOv').classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeCv() { document.getElementById('cvOv').classList.remove('open'); document.body.style.overflow = ''; }
+function cvBg(e) { if (e.target.id === 'cvOv') closeCv(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('cvOv').classList.contains('open')) closeCv(); });
+
+/* ─── Smooth scroll ────────────────────────────────────────── */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-        const t = document.querySelector(a.getAttribute('href'));
+        const href = a.getAttribute('href');
+        if (href.length < 2) return;
+        const t = document.querySelector(href);
         if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     });
 });
+
+/* ─── Contact form: submit in place ────────────────────────── */
+const form = document.getElementById('contactForm');
+if (form) {
+    const status = document.getElementById('formStatus');
+    const btn = form.querySelector('.btn-send');
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        btn.disabled = true;
+        status.textContent = 'Sending…';
+        status.className = 'form-status';
+        try {
+            const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+            if (!res.ok) throw new Error();
+            form.reset();
+            status.textContent = "Thanks! Your message was sent. I'll get back to you soon.";
+            status.classList.add('ok');
+        } catch {
+            status.textContent = 'Sorry, something went wrong. Please email me directly instead.';
+            status.classList.add('err');
+        } finally {
+            btn.disabled = false;
+        }
+    });
+}
+
+const yr = document.getElementById('yr');
+if (yr) yr.textContent = new Date().getFullYear();
+
+/* ─── Start ────────────────────────────────────────────────── */
+function renderAll() {
+    renderProfile();
+    buildCarousel();
+    renderExperience();
+    renderEducation();
+    renderAwards();
+    renderSkills();
+    renderGalFilters();
+    renderGal();
+    observeAll();
+}
+
+observeAll(); // static sections animate right away
+loadContent().then(d => { DATA = d; renderAll(); });
