@@ -33,6 +33,8 @@ router.get("/images/:id", wrap(async (req, res) => {
   if (!img) return res.status(404).end();
   // An uploaded image never changes (a new upload gets a new address), so cache it for a year.
   res.set("Cache-Control", "public, max-age=31536000, immutable");
+  // An uploaded file can only ever be shown as an image, never run as a page or script
+  res.set("Content-Security-Policy", "default-src 'none'; sandbox");
   res.type(img.type).send(img.data);
 }));
 
@@ -55,7 +57,7 @@ router.put("/content/:section", requireAdmin, wrap(async (req, res) => {
   const doc = await Content.findOneAndUpdate(
     { key: "main" },
     { $set: { [name]: value } },
-    { new: true, upsert: true, setDefaultsOnInsert: true }
+    { returnDocument: "after", upsert: true, setDefaultsOnInsert: true }
   ).lean();
   res.json(publicView(doc));
 }));

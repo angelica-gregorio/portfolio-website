@@ -362,6 +362,27 @@ function closeCv() {
 function cvBg(e) { if (e.target.id === 'cvOv') closeCv(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('cvOv').classList.contains('open')) closeCv(); });
 
+/* ─── Buttons: data-action="…" ─────────────────────────────────
+   Click handlers live here, not in onclick="" attributes, so the
+   Content Security Policy can block any script injected into the page.
+──────────────────────────────────────────────────────────────── */
+const ACTIONS = {
+    openCv: () => openCv(),
+    closeCv: () => closeCv(),
+    cvBg: e => cvBg(e),
+    lbBg: e => lbBg(e),
+    lbPrev: () => lbGo(-1),
+    lbNext: () => lbGo(1),
+    closeLb: () => closeLb()
+};
+document.addEventListener('click', e => {
+    const el = e.target.closest('[data-action]');
+    if (el && ACTIONS[el.dataset.action]) ACTIONS[el.dataset.action](e);
+});
+
+// Fonts and icons load without blocking the page (they start as media="print")
+document.querySelectorAll('link[data-async-css]').forEach(l => { l.media = 'all'; });
+
 /* ─── Smooth scroll ────────────────────────────────────────── */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {

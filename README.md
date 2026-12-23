@@ -64,3 +64,24 @@ Open http://localhost:5000 for the site and http://localhost:5000/admin.html for
 - `npm run seed:force` replaces the database content with `js/data.js`. Use it with care: it overwrites dashboard edits.
 - Deleting a photo from an item doesn't delete the uploaded file from the database. That's fine on the free plan for a long time.
 - The contact form still sends through Formspree.
+
+## Security
+
+What's in place:
+
+- **Admin password checked on the server** for every save and upload, compared in constant time.
+- **Limit on password guessing:** 10 wrong tries from one address locks it out for 15 minutes. The count is stored in MongoDB (`loginfails`, auto-deleted), so it holds on Vercel too.
+- **Input checks:** every save is checked against `server/src/schema.js`; output is escaped; `javascript:` links are blocked.
+- **Security headers** (in `vercel.json`, also applied by `npm run dev`): Content Security Policy, clickjacking protection, `nosniff`, HSTS, referrer and permissions policies. No inline scripts or `onclick=""` attributes, so the policy can block injected code. Uploaded images are served sandboxed.
+- **`/.well-known/security.txt`** tells security researchers how to report problems privately.
+- **Dependabot** (`.github/dependabot.yml`) opens pull requests for vulnerable packages.
+- **Contact form spam trap** (`_gotcha` field).
+
+Your part:
+
+- Keep `.env` private. This repository is public, so never put passwords in code. If a secret leaks, change it in Atlas and Vercel right away.
+- Use a long, unique `ADMIN_PASSWORD` (20+ random characters is best).
+- In Atlas, give the database user `readWrite` on `portfolio-website` only.
+- Turn on two-factor login for GitHub, Vercel, MongoDB and your email.
+- Run `npm audit` now and then. Update `Expires` in `security.txt` before 2027-12-24.
+- When adding a new outside service (fonts, analytics, embeds), add its domain to the Content Security Policy in `vercel.json`, or the browser will block it.

@@ -3,6 +3,7 @@ import { connectDb } from "./db.js";
 import api from "./routes/api.js";
 
 const app = express();
+app.disable("x-powered-by"); // don't advertise which server software this is
 app.set("trust proxy", 1); // behind Vercel's proxy: use the visitor's real address for the login limit
 
 // Photos are uploaded as resized data URLs (usually well under 1 MB).

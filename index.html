@@ -28,7 +28,7 @@
 
     <link
         href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@300;400;500&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'" />
+        rel="stylesheet" media="print" data-async-css />
     <noscript>
         <link
             href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@300;400;500&display=swap"
@@ -36,7 +36,7 @@
     </noscript>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-        media="print" onload="this.media='all'" />
+        media="print" data-async-css />
     <noscript>
         <link rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
@@ -66,7 +66,7 @@
                     <li class="nav-item"><a class="nav-link nl" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link nl" href="#contact">Contact</a></li>
                     <li class="nav-item mt-1 mt-lg-0 ms-lg-2">
-                        <button class="btn-cv" onclick="openCv()">
+                        <button class="btn-cv" data-action="openCv">
                             <i class="bi bi-file-earmark-person-fill" aria-hidden="true"></i> View CV
                         </button>
                     </li>
@@ -108,7 +108,7 @@
 
                         <div class="home-actions fu" style="transition-delay:.15s">
                             <a href="#projects" class="home-btn primary">View my work <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                            <button class="home-btn ghost" onclick="openCv()"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i> Download CV</button>
+                            <button class="home-btn ghost" data-action="openCv"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i> Download CV</button>
                             <div class="home-social">
                                 <a href="https://www.linkedin.com/in/angelica-gregorio/" aria-label="LinkedIn profile" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
                                 <a href="https://github.com/angelica-gregorio" aria-label="GitHub profile" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i></a>
@@ -264,16 +264,16 @@
         </section>
 
         <!-- Lightbox -->
-        <div class="lb-overlay" id="lb" onclick="lbBg(event)" role="dialog" aria-modal="true"
+        <div class="lb-overlay" id="lb" data-action="lbBg" role="dialog" aria-modal="true"
             aria-label="Photo lightbox">
             <div class="lb-box">
-                <button class="lb-prev-abs" onclick="lbGo(-1)" aria-label="Previous photo">
+                <button class="lb-prev-abs" data-action="lbPrev" aria-label="Previous photo">
                     <i class="bi bi-chevron-left" aria-hidden="true"></i>
                 </button>
-                <button class="lb-next-abs" onclick="lbGo(1)" aria-label="Next photo">
+                <button class="lb-next-abs" data-action="lbNext" aria-label="Next photo">
                     <i class="bi bi-chevron-right" aria-hidden="true"></i>
                 </button>
-                <button class="lb-close" onclick="closeLb()" aria-label="Close lightbox">
+                <button class="lb-close" data-action="closeLb" aria-label="Close lightbox">
                     <i class="bi bi-x" aria-hidden="true"></i>
                 </button>
                 <img class="lb-img" id="lbImg" src="" alt="Gallery photo">
@@ -283,10 +283,10 @@
                 </div>
                 <!-- Mobile prev/next -->
                 <div class="lb-nav">
-                    <button class="lb-nav-btn" onclick="lbGo(-1)" aria-label="Previous photo">
+                    <button class="lb-nav-btn" data-action="lbPrev" aria-label="Previous photo">
                         <i class="bi bi-chevron-left" aria-hidden="true"></i>
                     </button>
-                    <button class="lb-nav-btn" onclick="lbGo(1)" aria-label="Next photo">
+                    <button class="lb-nav-btn" data-action="lbNext" aria-label="Next photo">
                         <i class="bi bi-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -354,6 +354,8 @@
                             </p>
                         </div>
                         <form id="contactForm" action="https://formspree.io/f/xnjgggbz" method="POST" class="contact-form-card fu" style="transition-delay:.1s">
+                            <!-- Spam trap: hidden from people; bots that fill it in are rejected by Formspree -->
+                            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     
     <div class="mb-3">
         <label class="form-label" for="contactName">Name</label>
@@ -401,11 +403,11 @@
     <!-- ═══════════════════════════════════════════
      CV MODAL
 ═══════════════════════════════════════════ -->
-    <div class="cv-ov" id="cvOv" onclick="cvBg(event)">
+    <div class="cv-ov" id="cvOv" data-action="cvBg">
         <div class="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
             <div class="cv-hd">
                 <span class="cv-hd-t" id="cvModalTitle">Curriculum Vitae</span>
-                <button class="cv-x" onclick="closeCv()" aria-label="Close">
+                <button class="cv-x" data-action="closeCv" aria-label="Close">
                     <i class="bi bi-x" aria-hidden="true"></i>
                 </button>
             </div>

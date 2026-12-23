@@ -4,7 +4,9 @@
   "private": true,
   "description": "Angelica Gregorio's portfolio, with an admin dashboard backed by MongoDB",
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "node --watch server/src/index.js",
     "start": "node server/src/index.js",
@@ -14,6 +16,6 @@
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
-    "mongoose": "^8.9.5"
+    "mongoose": "^9.13.6"
   }
 }

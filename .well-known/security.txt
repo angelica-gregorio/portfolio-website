@@ -1,0 +1,9 @@
+# Found a security problem on this site? Thank you for reporting it.
+# Please email me privately and give me a reasonable time to fix it
+# before sharing it publicly. Please don't access data that isn't yours,
+# change or delete content, or run tests that slow the site down.
+
+Contact: mailto:gregorioangelica653@gmail.com
+Expires: 2027-12-24T00:00:00.000Z
+Preferred-Languages: en, fil
+Canonical: https://portfolio-website-kappa-rust-83.vercel.app/.well-known/security.txt
