@@ -73,7 +73,6 @@ body.js-ready .fu {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.4s ease, transform 0.4s ease;
-  will-change: opacity, transform; /* Optimization: Hint browser for animation */
 }
 body.js-ready .fu.in {
   opacity: 1;
@@ -86,15 +85,13 @@ body.js-ready .fu.in {
 .glass {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+
   box-shadow: var(--glass-shadow);
 }
 .glass-dark {
   background: var(--glass-dark-bg);
   border: 1px solid var(--glass-dark-border);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+
   box-shadow: var(--glass-dark-shadow);
 }
 
@@ -102,10 +99,9 @@ body.js-ready .fu.in {
    NAVBAR  — frosted glass sticky bar
 ════════════════════════════════════════════════════════ */
 .site-nav {
-  background: rgba(245, 245, 243, 0.82);
+  background: rgba(245, 245, 243, 0.97);
   border-bottom: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 12px rgba(0, 0, 0, 0.06);
   padding: 14px 0;
   position: fixed;
@@ -157,8 +153,7 @@ body.js-ready .fu.in {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid var(--glass-border);
   color: var(--gray-900);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: all 0.2s;
   white-space: nowrap;
@@ -213,8 +208,7 @@ body.js-ready .fu.in {
   background: rgba(255, 255, 255, 0.55);
   border-radius: 38.24px;
   border: 1.27px solid rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 12px rgba(0, 0, 0, 0.07);
 }
 .hello-pill span {
@@ -341,8 +335,7 @@ body.js-ready .fu.in {
   background: rgba(255, 255, 255, 0.22);
   border-radius: 50px;
   border: 1px solid rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(20px) brightness(105%) saturate(140%);
-  -webkit-backdrop-filter: blur(20px);
+
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.7), inset 1px 0 0 rgba(255, 255, 255, 0.4), inset 0 -1px 5px rgba(0, 0, 0, 0.08), inset -1px 0 5px rgba(0, 0, 0, 0.06), 0 8px 28px rgba(0, 0, 0, 0.12);
   margin-top: -10px;
   margin-bottom: 20px;
@@ -429,8 +422,7 @@ body.js-ready .fu.in {
   font-size: 0.83rem;
   color: var(--muted);
   text-align: center;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 10px rgba(0, 0, 0, 0.07);
 }
 .hero-badge-card strong {
@@ -496,33 +488,31 @@ body.js-ready .fu.in {
   position: relative;
   overflow: hidden;
 }
-/* ambient orbs */
+/* Ambient orbs. Soft gradients, not filter: blur(), which has to be redrawn while scrolling */
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
   pointer-events: none;
   z-index: 0;
-  will-change: transform; /* Optimization */
 }
 .orb-1 {
-  width: clamp(200px, 50vw, 520px);
-  height: clamp(200px, 50vw, 520px);
-  background: rgba(216, 47, 47, 0.2);
-  top: -100px;
-  left: -80px;
+  width: clamp(320px, 70vw, 720px);
+  height: clamp(320px, 70vw, 720px);
+  background: radial-gradient(closest-side, rgba(216, 47, 47, 0.2), rgba(216, 47, 47,0.110) 45%, transparent);
+  top: -200px;
+  left: -180px;
 }
 .orb-2 {
-  width: clamp(160px, 40vw, 400px);
-  height: clamp(160px, 40vw, 400px);
-  background: rgba(64, 96, 224, 0.16);
-  bottom: -60px;
-  right: 5%;
+  width: clamp(280px, 60vw, 600px);
+  height: clamp(280px, 60vw, 600px);
+  background: radial-gradient(closest-side, rgba(64, 96, 224, 0.16), rgba(64, 96, 224,0.088) 45%, transparent);
+  bottom: -160px;
+  right: -2%;
 }
 .orb-3 {
-  width: clamp(120px, 30vw, 300px);
-  height: clamp(120px, 30vw, 300px);
-  background: rgba(160, 111, 255, 0.12);
+  width: clamp(240px, 48vw, 480px);
+  height: clamp(240px, 48vw, 480px);
+  background: radial-gradient(closest-side, rgba(160, 111, 255, 0.12), rgba(160, 111, 255,0.066) 45%, transparent);
   top: 30%;
   left: 55%;
 }
@@ -538,11 +528,9 @@ body.js-ready .fu.in {
   height: 100%;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 12px 40px rgba(0, 0, 0, 0.4);
   transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-  will-change: transform, box-shadow; /* Optimization */
 }
 .proj-card:hover {
   transform: translateY(-8px);
@@ -624,7 +612,7 @@ body.js-ready .fu.in {
   padding: 2px 8px;
   border-radius: 5px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(4px);
+
 }
 .proj-foot {
   display: flex;
@@ -652,7 +640,6 @@ body.js-ready .fu.in {
   color: #fff;
   font-size: 0.8rem;
   text-decoration: none;
-  backdrop-filter: blur(4px);
   transition: background 0.2s, transform 0.2s;
 }
 .proj-arrow:hover {
@@ -712,7 +699,6 @@ body.js-ready .fu.in {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -900,8 +886,7 @@ body.js-ready .fu.in {
   height: 100%;
   border: 1px solid rgba(255, 255, 255, 0.55);
   background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.9), 0 4px 24px rgba(0, 0, 0, 0.08);
   transition: transform 0.28s, box-shadow 0.28s;
 }
@@ -943,7 +928,6 @@ body.js-ready .fu.in {
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1054,8 +1038,7 @@ body.js-ready .fu.in {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+
   transition: all 0.2s;
 }
 .gal-filters .nav-link:hover {
@@ -1084,7 +1067,6 @@ body.js-ready .fu.in {
   object-fit: cover;
   display: block;
   transition: transform 0.38s ease;
-  will-change: transform; /* Optimization */
 }
 .gal-item:hover img {
   transform: scale(1.06);
@@ -1159,8 +1141,7 @@ body.js-ready .fu.in {
   inset: 0;
   z-index: 2000;
   background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(10px) saturate(120%);
-  -webkit-backdrop-filter: blur(10px);
+
   align-items: center;
   justify-content: center;
   padding: 16px;
@@ -1173,12 +1154,11 @@ body.js-ready .fu.in {
   width: 100%;
   max-width: 860px;
   animation: lbIn 0.22s ease;
-  background: rgba(255, 255, 255, 0.1);
+  background: #1c1c20;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 22px;
   padding: 16px;
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px);
+
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), 0 40px 80px rgba(0, 0, 0, 0.55);
 }
 @keyframes lbIn {
@@ -1231,7 +1211,6 @@ body.js-ready .fu.in {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  backdrop-filter: blur(8px);
   transition: background 0.2s;
   touch-action: manipulation;
 }
@@ -1255,7 +1234,6 @@ body.js-ready .fu.in {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  backdrop-filter: blur(4px);
   transition: background 0.2s;
   touch-action: manipulation;
 }
@@ -1288,7 +1266,6 @@ body.js-ready .fu.in {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  backdrop-filter: blur(4px);
   transition: background 0.2s;
   touch-action: manipulation;
 }
@@ -1334,8 +1311,7 @@ body.js-ready .fu.in {
   gap: 7px;
   font-size: 0.8rem;
   color: var(--muted);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 .skill-lbl {
@@ -1359,7 +1335,6 @@ body.js-ready .fu.in {
     display:block;height:8px;border-radius:100px;
     transition:width 1.2s cubic-bezier(.4,0,.2,1);
     position:relative;
-    will-change: width; /* Optimization */
 }
 .bar-blue {
   background: #4060e0;
@@ -1406,8 +1381,7 @@ body.js-ready .fu.in {
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 22px;
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px);
+
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.9), 0 8px 32px rgba(0, 0, 0, 0.08);
   padding: 32px;
 }
@@ -1421,8 +1395,7 @@ body.js-ready .fu.in {
   border-radius: 10px;
   border: 1.5px solid rgba(208, 213, 221, 0.7);
   background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+
   font-size: 0.9rem;
   padding: 12px 16px;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -1473,8 +1446,7 @@ textarea.form-control {
   color: var(--gray-900);
   font-size: 1.1rem;
   background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+
   transition: all 0.2s;
   margin: 0 6px;
   touch-action: manipulation;
@@ -1507,9 +1479,8 @@ footer {
   position: fixed;
   inset: 0;
   z-index: 1050;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px) saturate(140%);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.55);
+
   align-items: center;
   justify-content: center;
   padding: 16px;
@@ -1518,9 +1489,8 @@ footer {
   display: flex;
 }
 .cv-modal {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(28px) saturate(200%);
-  -webkit-backdrop-filter: blur(28px);
+  background: #fff;
+
   border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 22px;
   width: 100%;
@@ -1559,7 +1529,6 @@ footer {
   border-radius: 50%;
   border: 1.5px solid var(--border);
   background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1580,7 +1549,6 @@ footer {
 .cv-file {
   background: rgba(245, 245, 243, 0.7);
   border: 1.5px solid rgba(208, 213, 221, 0.6);
-  backdrop-filter: blur(8px);
   border-radius: 12px;
   padding: 14px 16px;
   display: flex;
@@ -1649,7 +1617,6 @@ footer {
   background: rgba(255, 255, 255, 0.7);
   color: var(--gray-900);
   border: 1.5px solid var(--border);
-  backdrop-filter: blur(8px);
   border-radius: 9px;
   font-family: var(--fh);
   font-weight: 600;
@@ -2054,8 +2021,7 @@ h2.sec-t { color: inherit; }
   position: absolute; z-index: 2;
   display: flex; align-items: center; gap: 11px;
   padding: 10px 16px 10px 10px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 14px;
   box-shadow: 0 12px 30px -10px rgba(16, 24, 40, 0.28);
