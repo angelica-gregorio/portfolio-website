@@ -60,7 +60,8 @@ Open http://localhost:5000 for the site and http://localhost:5000/admin.html for
 
 ## Notes
 
-- If the API is down, or you open `index.html` directly from disk, the site shows the content in `js/data.js`. It never shows a blank page.
+- The page shows the content in `js/data.js` straight away, then swaps in the saved content from the database. If the API is down, or you open `index.html` directly from disk, it keeps showing `js/data.js`.
+- A section that is empty in the database also shows `js/data.js`. The gallery and certifications are the exception: once the other sections have content, emptying them in the dashboard hides them.
 - `npm run seed:force` replaces the database content with `js/data.js`. Use it with care: it overwrites dashboard edits.
 - Deleting a photo from an item doesn't delete the uploaded file from the database. That's fine on the free plan for a long time.
 - The contact form still sends through Formspree.
@@ -81,7 +82,7 @@ Your part:
 
 - Keep `.env` private. This repository is public, so never put passwords in code. If a secret leaks, change it in Atlas and Vercel right away.
 - Use a long, unique `ADMIN_PASSWORD` (20+ random characters is best).
-- In Atlas, give the database user `readWrite` on `portfolio-website` only.
+- In Atlas, give the database user `readWrite` on `portfolio` only.
 - Turn on two-factor login for GitHub, Vercel, MongoDB and your email.
 - Run `npm audit` now and then. Update `Expires` in `security.txt` before 2027-12-24.
 - When adding a new outside service (fonts, analytics, embeds), add its domain to the Content Security Policy in `vercel.json`, or the browser will block it.

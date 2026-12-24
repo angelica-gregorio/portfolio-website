@@ -48,17 +48,33 @@ const SPAN_ASP = { tall: '3/4', wide: '16/9', sq: '1/1' };
 let DATA = window.DEFAULT_CONTENT;
 
 /* ─── Load content ─────────────────────────────────────────── */
+// Fill in anything missing from the defaults so a half-empty database never
+// breaks the page. The API returns [] for a section that was never saved, so an
+// empty list counts as missing. The gallery and certifications can be left empty
+// on purpose (the page hides them), as long as the main sections are filled in.
+const MAIN_SECTIONS = ['projects', 'experience', 'education', 'awards', 'skills'];
+const OPTIONAL_SECTIONS = ['gallery', 'certs'];
+function withDefaults(live) {
+    const base = window.DEFAULT_CONTENT;
+    const out = { profile: { ...base.profile } };
+    for (const [k, v] of Object.entries(live.profile || {})) if (v) out.profile[k] = v;
+    const has = k => Array.isArray(live[k]) && live[k].length > 0;
+    const isSetUp = MAIN_SECTIONS.every(has);
+    for (const k of MAIN_SECTIONS) out[k] = has(k) ? live[k] : base[k];
+    for (const k of OPTIONAL_SECTIONS) out[k] = has(k) || (isSetUp && Array.isArray(live[k])) ? live[k] : base[k];
+    return out;
+}
+
 async function loadContent() {
     if (location.protocol === 'file:') return window.DEFAULT_CONTENT;
     try {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 4000);
+        const timer = setTimeout(() => ctrl.abort(), 12000); // the first request after a quiet spell can be slow
         const res = await fetch('/api/content', { signal: ctrl.signal });
         clearTimeout(timer);
         if (!res.ok) throw new Error(res.status);
         const live = await res.json();
-        // Fill in anything missing from the defaults so a half-empty database never breaks the page
-        return { ...window.DEFAULT_CONTENT, ...live, profile: { ...window.DEFAULT_CONTENT.profile, ...(live.profile || {}) } };
+        return withDefaults(live);
     } catch {
         return window.DEFAULT_CONTENT;
     }
@@ -163,9 +179,10 @@ function renderExperience() {
     if (!el) return;
     el.innerHTML = (DATA.experience || []).map((e, i) => {
         const isL = i % 2 === 0;
+        // On phones both halves stack in one column, organization first (see .tl-org in styles.css)
         const co = `<h3 class="tl-co">${esc(e.co)}</h3><div class="tl-dt">${esc(e.dt)}</div>`;
         const ro = `<div class="tl-ro">${esc(e.ro)}</div><div class="tl-de">${esc(e.de)}</div>`;
-        return `<div class="tl-row fu" style="transition-delay:${i * .07}s"><div class="tl-l">${isL ? co : ro}</div><div class="tl-c"><div class="tl-dot ${DOTS[i % DOTS.length]}" role="presentation"></div></div><div class="tl-r">${isL ? ro : co}</div></div>`;
+        return `<div class="tl-row fu" style="transition-delay:${i * .07}s"><div class="tl-l${isL ? ' tl-org' : ''}">${isL ? co : ro}</div><div class="tl-c"><div class="tl-dot ${DOTS[i % DOTS.length]}" role="presentation"></div></div><div class="tl-r${isL ? '' : ' tl-org'}">${isL ? ro : co}</div></div>`;
     }).join('');
 }
 
@@ -435,4 +452,11 @@ function renderAll() {
 }
 
 observeAll(); // static sections animate right away
-loadContent().then(d => { DATA = d; renderAll(); });
+// Show the built-in content immediately, then swap in the saved content if it's different.
+// The page is never blank while the database wakes up.
+renderAll();
+loadContent().then(d => {
+    if (JSON.stringify(d) === JSON.stringify(DATA)) return;
+    DATA = d;
+    renderAll();
+});
