@@ -133,6 +133,11 @@ function cardHTML(p, i) {
     </div>`;
 }
 
+function showProjCount(i, pages) {
+    const el = document.getElementById('projCount');
+    if (el) el.textContent = `${i + 1} / ${pages}`;
+}
+
 function buildCarousel() {
     const inner = document.getElementById('projInner');
     const dots = document.getElementById('projDots');
@@ -156,6 +161,7 @@ function buildCarousel() {
         dot.onclick = () => bootstrap.Carousel.getOrCreateInstance(document.getElementById('projCarousel')).to(s);
         dots.appendChild(dot);
     }
+    showProjCount(0, pages);
     const nav = document.querySelector('.proj-nav');
     if (nav) nav.style.visibility = pages > 1 ? '' : 'hidden';
 }
@@ -168,7 +174,9 @@ window.addEventListener('resize', () => {
     }, 160);
 });
 document.getElementById('projCarousel')?.addEventListener('slid.bs.carousel', e => {
-    document.querySelectorAll('.proj-dot').forEach((d, i) => d.classList.toggle('active', i === e.to));
+    const dots = document.querySelectorAll('.proj-dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === e.to));
+    showProjCount(e.to, dots.length);
 });
 document.getElementById('projPrev')?.addEventListener('click', () => bootstrap.Carousel.getOrCreateInstance(document.getElementById('projCarousel')).prev());
 document.getElementById('projNext')?.addEventListener('click', () => bootstrap.Carousel.getOrCreateInstance(document.getElementById('projCarousel')).next());
@@ -323,7 +331,7 @@ function renderGal() {
         const img = safeUrl(item.img);
         const overlay = `<div class="gal-overlay" aria-hidden="true"><div class="gal-cat-label">${esc(CAT_LABELS[item.cat] || '')}</div><div class="gal-label">${esc(item.label)}</div></div>`;
         inner.innerHTML = img
-            ? `<img src="${esc(img)}" alt="${esc(item.label)}" loading="lazy">${overlay}`
+            ? `<img src="${esc(img)}" alt="${esc(item.label)}" width="600" height="600" loading="lazy">${overlay}`
             : `<div class="gal-placeholder" style="background:#1a0a0a;width:100%;height:100%"><i class="bi bi-image" aria-hidden="true" style="color:#d82f2f"></i><span>${esc(item.label)}</span></div>${overlay}`;
         inner.onclick = () => openLb(idx);
         inner.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(idx); } });

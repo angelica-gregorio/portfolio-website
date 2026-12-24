@@ -668,23 +668,43 @@ body.js-ready .fu.in {
 }
 .proj-dots {
   display: flex;
-  gap: 6px;
+  gap: 0;
   align-items: center;
 }
+/* The button is 24px so it's easy to tap; the visible dot is drawn inside it */
 .proj-dot {
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.proj-dot::before {
+  content: "";
   width: 7px;
   height: 7px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.2);
-  border: none;
-  padding: 0;
-  cursor: pointer;
   transition: background 0.25s, width 0.25s;
-  min-width: 7px;
 }
-.proj-dot.active {
+.proj-dot.active::before {
   background: var(--red);
   width: 22px;
+}
+.proj-count {
+  display: none;
+  font-family: var(--fm);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+/* On phones there's one dot per project, too many to tap accurately, so show "1 / 12" instead */
+@media (max-width: 575.98px) {
+  .proj-dots { display: none; }
+  .proj-count { display: block; }
 }
 .proj-nbtn {
   width: 40px;
