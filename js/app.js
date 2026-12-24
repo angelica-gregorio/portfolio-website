@@ -187,12 +187,22 @@ function renderExperience() {
 }
 
 /* ─── Education ────────────────────────────────────────────── */
+const BANNER_TINT = 'linear-gradient(rgba(0, 77, 44, 0.8), rgba(0, 160, 96, 0.8))';
+// Banner photos load only when the visitor gets close to them, so they don't slow down the first view
+const bgIo = new IntersectionObserver(entries => {
+    entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.style.background = `${BANNER_TINT}, url('${target.dataset.bg}')`;
+        bgIo.unobserve(target);
+    });
+}, { rootMargin: '600px 0px' });
+
 function renderEducation() {
     const el = document.getElementById('eduGrid');
     if (!el) return;
     el.innerHTML = (DATA.education || []).map((e, i) => {
         const bgUrl = cssUrl(e.bg);
-        const bg = `linear-gradient(rgba(0, 77, 44, 0.8), rgba(0, 160, 96, 0.8))${bgUrl ? `, url('${bgUrl}')` : ''}`;
+        const bg = BANNER_TINT;
         const logo = safeUrl(e.logo);
         const logoEl = logo
             ? `<img src="${esc(logo)}" alt="${esc(e.school)} logo" class="edu-banner-logo" loading="lazy">`
@@ -201,8 +211,9 @@ function renderEducation() {
             ...(e.highlights || []).map(b => `<span class="edu-badge hl">${esc(b)}</span>`),
             ...(e.badges || []).map(b => `<span class="edu-badge">${esc(b)}</span>`)
         ].join('');
-        return `<div class="${e.full ? 'col-12' : 'col-sm-6 col-lg-4'} fu" style="transition-delay:${i * .08}s"><div class="edu-card"><div class="edu-banner" style="background:${bg}">${logoEl}<h3 class="edu-banner-name" style="position:relative;z-index:1">${esc(e.school)}</h3></div><div class="edu-accent" style="background:${safeColor(e.accent)}"></div><div class="edu-body"><div class="edu-deg">${esc(e.deg)}</div><div class="mt-2">${badges}</div></div></div></div>`;
+        return `<div class="${e.full ? 'col-12' : 'col-sm-6 col-lg-4'} fu" style="transition-delay:${i * .08}s"><div class="edu-card"><div class="edu-banner" style="background:${bg}"${bgUrl ? ` data-bg="${esc(bgUrl)}"` : ''}>${logoEl}<h3 class="edu-banner-name" style="position:relative;z-index:1">${esc(e.school)}</h3></div><div class="edu-accent" style="background:${safeColor(e.accent)}"></div><div class="edu-body"><div class="edu-deg">${esc(e.deg)}</div><div class="mt-2">${badges}</div></div></div></div>`;
     }).join('');
+    el.querySelectorAll('[data-bg]').forEach(b => bgIo.observe(b));
 }
 
 /* ─── Awards + certifications ──────────────────────────────── */

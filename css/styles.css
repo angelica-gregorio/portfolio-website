@@ -72,7 +72,7 @@ body {
 body.js-ready .fu {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: opacity 0.4s ease, transform 0.4s ease;
   will-change: opacity, transform; /* Optimization: Hint browser for animation */
 }
 body.js-ready .fu.in {
