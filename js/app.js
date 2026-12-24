@@ -452,11 +452,17 @@ function renderAll() {
 }
 
 observeAll(); // static sections animate right away
+// Compare content without caring about field order, which the database can change
+const sorted = v => Array.isArray(v) ? v.map(sorted)
+    : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])]))
+    : v;
+const sameContent = (a, b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
+
 // Show the built-in content immediately, then swap in the saved content if it's different.
 // The page is never blank while the database wakes up.
 renderAll();
 loadContent().then(d => {
-    if (JSON.stringify(d) === JSON.stringify(DATA)) return;
+    if (sameContent(d, DATA)) return;
     DATA = d;
     renderAll();
 });
