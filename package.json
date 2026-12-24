@@ -14,7 +14,7 @@
     "seed:force": "node server/src/seed.js --force"
   },
   "dependencies": {
-    "dotenv": "^16.4.5",
+    "dotenv": "^18.0.10",
     "express": "^4.21.2",
     "mongoose": "^9.13.6"
   }
