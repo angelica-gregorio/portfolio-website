@@ -103,7 +103,7 @@ const SECTIONS = [
             { k: 'o', label: 'Organization / detail', type: 'text' },
             { k: 'dt', label: 'Date', type: 'text', placeholder: 'Nov 2026' },
             { k: 'ico', label: 'Icon', type: 'icon' },
-            { k: 'top', label: 'Highlight this award', type: 'bool' }
+            { k: 'top', label: 'Highlight this award', type: 'bool', hint: 'Its picture is picked from the title: Champion, Runner-Up, Gold / Silver / Bronze Medal, or a star.' }
         ],
         groups: [
             ['Award', null, ['t', 'o', 'dt']],

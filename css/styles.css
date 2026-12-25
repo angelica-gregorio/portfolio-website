@@ -1791,6 +1791,8 @@ h3.sk-group-t { margin-top: 0; }
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow: hidden;
   padding: 24px 28px;
   border-radius: 20px;
   background: var(--red-pale);
@@ -1801,21 +1803,26 @@ h3.sk-group-t { margin-top: 0; }
   background: #c92828;
   color: #fff;
 }
-.aw-feat-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: auto;
-  padding-bottom: 20px;
-  font-size: 1.4rem;
-  line-height: 1;
-  color: var(--red);
+/* The award picture sits behind the text, at the right edge.
+   Trophies stand on the bottom edge and medals hang from the top. */
+.aw-pic {
+  position: absolute;
+  z-index: 0;
+  top: 14px;
+  right: 20px;
+  width: 34%;
+  max-width: 170px;
+  height: auto;
+  pointer-events: none;
 }
-.aw-feat.lead .aw-feat-top {
-  padding-bottom: 56px;
-  font-size: 2rem;
-  color: #fff;
-}
+.aw-pic.medal { top: -6px; right: 32px; width: 22%; max-width: 104px; }
+.aw-pic.star { right: 28px; width: 25%; max-width: 124px; }
+.aw-feat.lead .aw-pic { top: auto; bottom: -28px; right: 24px; width: 42%; max-width: 330px; }
+.aw-feat.lead .aw-pic.star { width: 34%; max-width: 250px; }
+.aw-feat.lead .aw-pic.medal { top: -8px; bottom: auto; right: 48px; width: 31%; max-width: 210px; }
+.aw-feat > :not(.aw-pic) { position: relative; z-index: 1; }
+.aw-feat > .aw-dt { margin-bottom: auto; padding-bottom: 28px; }
+.aw-feat.lead > .aw-dt { padding-bottom: 120px; }
 .aw-feat-t { margin: 0 0 8px; color: var(--gray-900); }
 .aw-feat.lead .aw-feat-t { margin-bottom: 12px; color: #fff; }
 .aw-result,
@@ -1830,7 +1837,7 @@ h3.sk-group-t { margin-top: 0; }
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-.aw-feat.lead .aw-result { font-size: clamp(2.2rem, 4.6vw, 3.5rem); }
+.aw-feat.lead .aw-result { font-size: clamp(2.2rem, 4.2vw, 3.2rem); }
 .aw-event {
   margin-top: 6px;
   font-weight: 600;
@@ -1852,7 +1859,9 @@ h3.sk-group-t { margin-top: 0; }
 }
 .aw-feat.lead .aw-dt,
 .aw-feat.lead .aw-o { color: #fff; }
-.aw-feat.lead .aw-o { max-width: 46ch; text-wrap: balance; font-size: 0.95rem; }
+.aw-feat .aw-o,
+.aw-feat-t { max-width: 58%; text-wrap: balance; }
+.aw-feat.lead .aw-o { font-size: 0.95rem; }
 
 /* Everything else: a plain list, with certifications alongside */
 .aw-more {
@@ -1912,12 +1921,22 @@ h3.sk-group-t { margin-top: 0; }
 .aw-cert { font-size: 0.9rem; line-height: 1.45; color: var(--gray-900); }
 @media (max-width: 991.98px) {
   .aw-more { flex-direction: column; align-items: stretch; gap: 32px; }
+  .aw-featured { flex-direction: column; }
+  .aw-feat.lead { flex: none; }
+  .aw-side { flex-direction: row; }
+  .aw-side .aw-feat { flex: 1 1 0; }
 }
 @media (max-width: 767.98px) {
-  .aw-featured { flex-direction: column; }
+  .aw-side { flex-direction: column; }
+  .aw-side .aw-feat { flex: none; }
   .aw-feat { padding: 20px 22px; }
   .aw-feat.lead { padding: 24px; }
-  .aw-feat.lead .aw-feat-top { padding-bottom: 36px; }
+  .aw-feat.lead > .aw-dt { padding-bottom: 156px; }
+  .aw-feat.lead .aw-feat-t,
+  .aw-feat.lead .aw-o { max-width: none; }
+  .aw-feat.lead .aw-pic,
+  .aw-feat.lead .aw-pic.star { top: 18px; bottom: auto; right: 18px; width: auto; height: 164px; }
+  .aw-feat.lead .aw-pic.medal { top: -6px; right: 32px; width: auto; height: 164px; }
   .aw-row { grid-template-columns: 1fr; gap: 2px; }
 }
 

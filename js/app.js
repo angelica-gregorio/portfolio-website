@@ -231,14 +231,22 @@ function splitTitle(t) {
     return rest.length ? [head, rest.join(' — ')] : ['', head];
 }
 
+// Picks the picture behind a big award panel from the award's own words
+function awardImage(a) {
+    const t = String(a.t ?? '').toLowerCase();
+    if (/medal/.test(t)) return `medal-${(/silver|bronze/.exec(t) || ['gold'])[0]}`;
+    if (/runner-?\s?up|2nd place|second place/.test(t)) return 'trophy-silver';
+    if (/champion|winner|1st place|first place/.test(t) || a.ico === 'bi-trophy-fill') return 'trophy-gold';
+    return 'star-gold';
+}
+
 function featuredAward(a, isLead) {
+    const pic = awardImage(a);
     const [result, event] = splitTitle(a.t);
     return `
       <article class="aw-feat${isLead ? ' lead' : ''} fu">
-        <div class="aw-feat-top">
-          <i class="bi ${safeIcon(a.ico)}" aria-hidden="true"></i>
-          <span class="aw-dt">${esc(a.dt)}</span>
-        </div>
+        <img class="aw-pic ${pic.split('-')[0]}" src="resources/images/awards/${pic}.webp" alt="" loading="lazy">
+        <span class="aw-dt">${esc(a.dt)}</span>
         <h3 class="aw-feat-t">${result ? `<span class="aw-result">${esc(result)}</span> ` : ''}<span class="${result ? 'aw-event' : 'aw-result'}">${esc(event)}</span></h3>
         <p class="aw-o">${esc(a.o)}</p>
       </article>`;
