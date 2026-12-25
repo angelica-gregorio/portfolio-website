@@ -95,7 +95,7 @@ const SECTIONS = [
     },
     {
         id: 'awards', label: 'Awards', icon: 'bi-trophy', title: 't', noun: 'award',
-        help: 'Award cards. Highlighted awards get the red background.',
+        help: 'Award cards. The first three highlighted awards get the big panels at the top, and the first of those is the largest.',
         sub: a => [a.o, a.dt].filter(Boolean).join(' · '),
         blank: { dt: '', t: 'New award', o: '', ico: 'bi-award-fill', top: false },
         fields: [

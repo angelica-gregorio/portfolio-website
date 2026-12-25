@@ -225,25 +225,62 @@ function renderEducation() {
 }
 
 /* ─── Awards + certifications ──────────────────────────────── */
+// "Champion — Robothon" → the result ("Champion") and what it was for ("Robothon")
+function splitTitle(t) {
+    const [head, ...rest] = String(t ?? '').split(/\s+[—–]\s+/);
+    return rest.length ? [head, rest.join(' — ')] : ['', head];
+}
+
+function featuredAward(a, isLead) {
+    const [result, event] = splitTitle(a.t);
+    return `
+      <article class="aw-feat${isLead ? ' lead' : ''} fu">
+        <div class="aw-feat-top">
+          <i class="bi ${safeIcon(a.ico)}" aria-hidden="true"></i>
+          <span class="aw-dt">${esc(a.dt)}</span>
+        </div>
+        <h3 class="aw-feat-t">${result ? `<span class="aw-result">${esc(result)}</span> ` : ''}<span class="${result ? 'aw-event' : 'aw-result'}">${esc(event)}</span></h3>
+        <p class="aw-o">${esc(a.o)}</p>
+      </article>`;
+}
+
+function awardRow(a) {
+    const [result, event] = splitTitle(a.t);
+    return `
+      <li class="aw-row fu">
+        <span class="aw-dt">${esc(a.dt)}</span>
+        <div>
+          <h3 class="aw-t"><span>${esc(event)}</span>${result ? ` <span class="aw-tag">${esc(result)}</span>` : ''}</h3>
+          <div class="aw-o">${esc(a.o)}</div>
+        </div>
+      </li>`;
+}
+
+// The first three highlighted awards go in the big panels (the first one largest); the rest are listed below.
 function renderAwards() {
-    const el = document.getElementById('awardsGrid');
-    if (el) {
-        el.innerHTML = (DATA.awards || []).map((a, i) => `
-          <div class="col-md-6 col-lg-4 fu" style="transition-delay:${(i % 3) * .06}s">
-            <div class="aw-card${a.top ? ' top' : ''}">
-              <div class="aw-ico"><i class="bi ${safeIcon(a.ico)}" aria-hidden="true"></i></div>
-              <div>
-                <div class="aw-dt">${esc(a.dt)}</div>
-                <h3 class="aw-t">${esc(a.t)}</h3>
-                <div class="aw-o">${esc(a.o)}</div>
-              </div>
-            </div>
-          </div>`).join('');
+    const awards = DATA.awards || [];
+    const top = awards.filter(a => a.top).slice(0, 3);
+    const rest = awards.filter(a => !top.includes(a));
+    const feat = document.getElementById('awardsFeatured');
+    if (feat) {
+        const [lead, ...side] = top;
+        feat.hidden = !lead;
+        feat.innerHTML = lead
+            ? featuredAward(lead, true) + (side.length ? `<div class="aw-side">${side.map(a => featuredAward(a)).join('')}</div>` : '')
+            : '';
+    }
+    const list = document.getElementById('awardsList');
+    if (list) {
+        list.innerHTML = rest.map(awardRow).join('');
+        list.hidden = rest.length === 0;
     }
     const certEl = document.getElementById('certsEl');
     if (certEl) {
         const certs = DATA.certs || [];
-        certEl.innerHTML = certs.map(c => `<span class="q-pill"><i class="bi bi-patch-check text-danger" aria-hidden="true"></i> ${esc(c)}</span>`).join('');
+        certEl.innerHTML = certs.map(c => {
+            const [issuer, name] = splitTitle(c);
+            return `<li>${issuer ? `<span class="aw-dt">${esc(issuer)}</span>` : ''}<span class="aw-cert">${esc(name)}</span></li>`;
+        }).join('');
         certEl.parentElement.hidden = certs.length === 0;
     }
 }
